@@ -3,224 +3,200 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Web Programming Portfolio</title>
-    <link rel="stylesheet" href="style.css" />
+    <title>Munkhbold Bilguun — Web Programming Portfolio</title>
+    <meta name="description" content="Web Programming (K0126002) portfolio of Munkhbold Bilguun, Computer Science, Gachon University." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Noto+Sans+Mongolian&family=Yeseva+One&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="home.css" />
   </head>
   <body>
-    <header class="top-header">
-      <h1>My Web Programming Portfolio</h1>
-      <p>Munkhbold Bilguun · ID: 202537630 · Gachon University · Web Programming K0126002</p>
+    <a class="skip" href="#route">Skip to my weekly work</a>
+
+    <header class="site-top">
+      <a class="mark" href="./" aria-label="Home">
+        <img src="assets/ulzii.svg" alt="" width="28" height="28" />
+        <span>Bilguun</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="#route">Weekly work</a>
+        <a href="#team">Team project</a>
+        <a href="#about">About</a>
+      </nav>
     </header>
 
+    <!-- The door: the one ornate element on the page -->
+    <section class="door-wrap" aria-labelledby="name">
+      <div class="door">
+        <img class="corner tl" src="assets/ulzii.svg" alt="" width="34" height="34" />
+        <img class="corner tr" src="assets/ulzii.svg" alt="" width="34" height="34" />
+        <img class="corner bl" src="assets/ulzii.svg" alt="" width="34" height="34" />
+        <img class="corner br" src="assets/ulzii.svg" alt="" width="34" height="34" />
+        <div class="khee-band" aria-hidden="true"></div>
+
+        <div class="door-inner">
+          <img class="ulzii" src="assets/ulzii.svg" alt="" width="84" height="84" />
+          <p class="greet" lang="mn">Сайн байна уу</p>
+          <h1 id="name">Munkhbold Bilguun</h1>
+          <p class="lede">Computer Science student at Gachon University. This is everything I built in Web Programming this semester, from my first HTML page to React.</p>
+          <div class="door-actions">
+            <a class="btn-gold" href="#route">See my weekly work</a>
+            <a class="btn-line" href="https://zeozila.github.io/web-programming-team-project/">Open SeoulBaatar</a>
+          </div>
+        </div>
+
+        <div class="khee-band" aria-hidden="true"></div>
+      </div>
+
+      <p class="script" lang="mn-Mong" aria-hidden="true">ᠮᠣᠩᠭᠣᠯ</p>
+    </section>
+
     <main>
-      <section class="week-box">
-        <h2>Week 1 - HTML Fundamentals</h2>
-        <div class="task-list">
-          <a href="week1/html-basics.html" class="task-card">
-            <span class="tag">HTML</span>
-            <h3>HTML Basics</h3>
-            <p>Tags, headings, links, images</p>
-          </a>
-
-          <a href="week1/forms.html" class="task-card">
-            <span class="tag">HTML</span>
-            <h3>HTML Forms</h3>
-            <p>Input, select, submit</p>
-          </a>
+      <!-- Team project -->
+      <section id="team" class="team" aria-labelledby="team-title">
+        <div class="team-text">
+          <h2 id="team-title">SeoulBaatar</h2>
+          <p class="sub">Team 6 final project, which I led</p>
+          <p>A travel guide for Korea and Mongolia. You pick the country you're going to, and the site shows places on a map, trip plans, phrases with audio, money and weather for that country.</p>
+          <p>I did the frontend layout and managed our GitHub. Temuulen built the map and APIs, Bolortsetseg the design and mobile CSS, and Nurjanat the content and testing.</p>
+          <ul class="team-links">
+            <li><a href="https://zeozila.github.io/web-programming-team-project/">Live site</a></li>
+            <li><a href="https://zeozila.github.io/web-programming-team-project/proposal.html">Proposal</a></li>
+            <li><a href="https://zeozila.github.io/web-programming-team-project/presentation.html">Final presentation</a></li>
+            <li><a href="https://github.com/zeozila/web-programming-team-project">Source code</a></li>
+          </ul>
         </div>
+        <dl class="team-facts">
+          <div><dt>26</dt><dd>places on a Leaflet map</dd></div>
+          <div><dt>9</dt><dd>trip plans with daily routes</dd></div>
+          <div><dt>2</dt><dd>live APIs: weather and exchange rates</dd></div>
+        </dl>
       </section>
 
-      <section class="week-box">
-        <h2>Week 2 - HTML Practice &amp; Semantic HTML</h2>
-        <div class="task-list">
-          <a href="week2/index.html" class="task-card">
-            <span class="tag">HTML</span>
-            <h3>HTML Tasks 1-8 (Mon)</h3>
-            <p>Skeleton, lists, images, profile</p>
-          </a>
-
-          <a href="week2_2/index.html" class="task-card">
-            <span class="tag">HTML</span>
-            <h3>Semantic HTML (Fri)</h3>
-            <p>8 exercises: article, figure, details</p>
-          </a>
-
-          <a href="week2/css-basics.html" class="task-card">
-            <span class="tag">CSS</span>
-            <h3>CSS Basics</h3>
-            <p>Colors, fonts, spacing</p>
-          </a>
-
-          <a href="week2/flexbox.html" class="task-card">
-            <span class="tag">CSS</span>
-            <h3>Flexbox Layout</h3>
-            <p>Responsive card grid</p>
-          </a>
+      <!-- The semester as a route -->
+      <section id="route" class="route" aria-labelledby="route-title">
+        <div class="route-head">
+          <h2 id="route-title">The semester, week by week</h2>
+          <p>Like a nomad's route across the steppe: each stop is a week of class, with the exercises I built there.</p>
         </div>
+
+        <ol class="stops">
+          <li class="stop">
+            <span class="num" aria-hidden="true">1</span>
+            <div>
+              <h3>First HTML pages</h3>
+              <p>Tags, links, lists and my first form.</p>
+              <p class="links"><a href="week1/html-basics.html">HTML basics</a><a href="week1/forms.html">HTML form</a></p>
+            </div>
+          </li>
+
+          <li class="stop">
+            <span class="num" aria-hidden="true">2</span>
+            <div>
+              <h3>HTML practice and semantic HTML</h3>
+              <p>Eight Monday tasks, then eight Friday exercises with header, article, figure and details.</p>
+              <p class="links"><a href="week2/index.html">Monday tasks 1–8</a><a href="week2_2/index.html">Friday semantic HTML</a><a href="week2/css-basics.html">CSS notes</a><a href="week2/flexbox.html">Flexbox notes</a></p>
+            </div>
+          </li>
+
+          <li class="stop">
+            <span class="num" aria-hidden="true">3</span>
+            <div>
+              <h3>CSS, from the box model to Grid</h3>
+              <p>Colors, Flexbox and a profile card on Monday. Position, animation, variables and Grid on Friday.</p>
+              <p class="links"><a href="week3_1/index.html">CSS introduction</a><a href="week3_2/index.html">CSS advanced</a><a href="week3/index.html">First JavaScript</a></p>
+            </div>
+          </li>
+
+          <li class="stop">
+            <span class="num" aria-hidden="true">4</span>
+            <div>
+              <h3>DOM and events</h3>
+              <p>A click counter, a dark-mode card, a to-do list and a live search.</p>
+              <p class="links"><a href="week4/index.html">All four exercises</a></p>
+            </div>
+          </li>
+
+          <li class="stop">
+            <span class="num" aria-hidden="true">6</span>
+            <div>
+              <h3>Fetch API</h3>
+              <p>Loading jokes from a real server with async and await.</p>
+              <p class="links"><a href="week6/joke-fetcher.html">Random joke fetcher</a></p>
+            </div>
+          </li>
+
+          <li class="stop">
+            <span class="num" aria-hidden="true">7</span>
+            <div>
+              <h3>Forms and validation</h3>
+              <p>HTML5 validation first, then live JavaScript checks with clear error messages.</p>
+              <p class="links"><a href="week7/student-registration.html">Student registration</a><a href="week7/js-validation.html">JS validation</a><a href="week7/index.html">All forms work</a></p>
+            </div>
+          </li>
+
+          <li class="stop">
+            <span class="num" aria-hidden="true">8</span>
+            <div>
+              <h3>Accessibility and performance</h3>
+              <p>Pages that work with a keyboard and a screen reader, and that load fast.</p>
+              <p class="links"><a href="week8/accessibility.html">Accessibility fixes</a><a href="week8/performance.html">Performance fixes</a></p>
+            </div>
+          </li>
+
+          <li class="stop">
+            <span class="num" aria-hidden="true">9</span>
+            <div>
+              <h3>Git and GitHub Pages</h3>
+              <p>How this site is versioned and deployed, plus a custom 404 page.</p>
+              <p class="links"><a href="week9/index.html">Git notes</a><a href="404.html">My 404 page</a></p>
+            </div>
+          </li>
+
+          <li class="stop">
+            <span class="num" aria-hidden="true">11</span>
+            <div>
+              <h3>React components and props</h3>
+              <p>Task 11-A: a student directory built with Vite and React.</p>
+              <p class="links"><a href="week11/task11/">Task 11-A</a><a href="react-lab/#/props">Props exercises</a></p>
+            </div>
+          </li>
+
+          <li class="stop">
+            <span class="num" aria-hidden="true">12</span>
+            <div>
+              <h3>State and effects</h3>
+              <p>A task list, a scoreboard, fetching a user and a stopwatch with cleanup.</p>
+              <p class="links"><a href="react-lab/#/state">useState</a><a href="react-lab/#/effects">useEffect</a></p>
+            </div>
+          </li>
+
+          <li class="stop">
+            <span class="num" aria-hidden="true">13</span>
+            <div>
+              <h3>React forms and routing</h3>
+              <p>Controlled inputs, a contact form and a small app with React Router.</p>
+              <p class="links"><a href="react-lab/#/forms">React forms</a><a href="react-lab/#/router">React Router</a></p>
+            </div>
+          </li>
+        </ol>
       </section>
 
-      <section class="week-box">
-        <h2>Week 3 - CSS Introduction &amp; Advanced</h2>
-        <div class="task-list">
-          <a href="week3_1/index.html" class="task-card">
-            <span class="tag">CSS</span>
-            <h3>CSS Introduction (Mon)</h3>
-            <p>Box model, Flexbox, profile card</p>
-          </a>
-
-          <a href="week3_2/index.html" class="task-card">
-            <span class="tag">CSS</span>
-            <h3>CSS Advanced (Fri)</h3>
-            <p>Position, animation, variables, Grid</p>
-          </a>
-        </div>
-      </section>
-
-      <section class="week-box">
-        <h2>JavaScript Basics</h2>
-        <div class="task-list">
-          <a href="week3/counter.html" class="task-card">
-            <span class="tag">JS</span>
-            <h3>Counter App</h3>
-            <p>Click events and DOM updates</p>
-          </a>
-
-          <a href="week3/quiz.html" class="task-card">
-            <span class="tag">JS</span>
-            <h3>Quiz App</h3>
-            <p>If/else, score tracking</p>
-          </a>
-
-          <a href="week3/todo.html" class="task-card">
-            <span class="tag">JS</span>
-            <h3>To-Do List</h3>
-            <p>Arrays, localStorage</p>
-          </a>
-        </div>
-      </section>
-      <section class="week-box">
-        <h2>Week 4 - DOM &amp; Events</h2>
-        <div class="task-list">
-          <a href="week4/click-counter.html" class="task-card">
-            <span class="tag">JS</span>
-            <h3>Click Counter</h3>
-            <p>addEventListener, classList</p>
-          </a>
-
-          <a href="week4/dark-mode.html" class="task-card">
-            <span class="tag">JS</span>
-            <h3>Dark Mode Card</h3>
-            <p>classList.toggle()</p>
-          </a>
-
-          <a href="week4/todo-list.html" class="task-card">
-            <span class="tag">JS</span>
-            <h3>To-Do List</h3>
-            <p>createElement, delegation</p>
-          </a>
-
-          <a href="week4/live-search.html" class="task-card">
-            <span class="tag">JS</span>
-            <h3>Live Search</h3>
-            <p>input event, filtering</p>
-          </a>
-        </div>
-      </section>
-
-      <section class="week-box">
-        <h2>Week 6 - Fetch API</h2>
-        <div class="task-list">
-          <a href="week6/joke-fetcher.html" class="task-card">
-            <span class="tag">API</span>
-            <h3>Random Joke Fetcher</h3>
-            <p>fetch, async/await, localStorage</p>
-          </a>
-        </div>
-      </section>
-
-      <section class="week-box">
-        <h2>Week 7 - HTML Forms &amp; Validation</h2>
-        <div class="task-list">
-          <a href="week7/student-registration.html" class="task-card">
-            <span class="tag">HTML</span>
-            <h3>Student Registration</h3>
-            <p>fieldsets, pattern, :valid</p>
-          </a>
-
-          <a href="week7/js-validation.html" class="task-card">
-            <span class="tag">JS</span>
-            <h3>JS Form Validation</h3>
-            <p>Real-time checks, setCustomValidity</p>
-          </a>
-
-          <a href="week7/index.html" class="task-card">
-            <span class="tag">All</span>
-            <h3>All Week 7 Tasks</h3>
-            <p>Login, attributes, styles</p>
-          </a>
-        </div>
-      </section>
-
-      <section class="week-box">
-        <h2>Week 8 - Accessibility &amp; Performance</h2>
-        <div class="task-list">
-          <a href="week8/accessibility.html" class="task-card">
-            <span class="tag">A11y</span>
-            <h3>Accessibility Fixes</h3>
-            <p>Buttons, alt text, labels, aria</p>
-          </a>
-
-          <a href="week8/performance.html" class="task-card">
-            <span class="tag">Perf</span>
-            <h3>Performance Fixes</h3>
-            <p>lazy, &lt;picture&gt;, defer/async</p>
-          </a>
-        </div>
-      </section>
-
-      <section class="week-box">
-        <h2>Week 9 - Git &amp; GitHub Pages</h2>
-        <div class="task-list">
-          <a href="week9/index.html" class="task-card">
-            <span class="tag">Git</span>
-            <h3>Git &amp; Deployment</h3>
-            <p>Commands, Pages, 404 page</p>
-          </a>
-        </div>
-      </section>
-
-      <section class="week-box">
-        <h2>Weeks 11-13 - React</h2>
-        <div class="task-list">
-          <a href="week11/task11/" class="task-card">
-            <span class="tag">React</span>
-            <h3>Task 11-A: Student Directory</h3>
-            <p>Components &amp; props</p>
-          </a>
-
-          <a href="react-lab/#/state" class="task-card">
-            <span class="tag">React</span>
-            <h3>useState &amp; useEffect</h3>
-            <p>Toggle, fetch, stopwatch</p>
-          </a>
-
-          <a href="react-lab/#/forms" class="task-card">
-            <span class="tag">React</span>
-            <h3>React Forms</h3>
-            <p>Controlled inputs, validation</p>
-          </a>
-
-          <a href="react-lab/#/router" class="task-card">
-            <span class="tag">React</span>
-            <h3>React Router</h3>
-            <p>useParams, useNavigate, Outlet</p>
-          </a>
-        </div>
+      <!-- About -->
+      <section id="about" class="about" aria-labelledby="about-title">
+        <h2 id="about-title">About me</h2>
+        <p>I'm Munkhbold Bilguun, a second-year Computer Science student at Gachon University (student ID 202537630).</p>
+        <p>The patterns on this site come from traditional Mongolian design: the key-shaped <i>alkhan khee</i> border and the <i>ulzii</i>, the endless knot that stands for long life and good luck. The red door panel at the top is how a ger door is often painted.</p>
+        <ul class="skills" aria-label="Skills">
+          <li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>Git</li>
+        </ul>
+        <p><a href="https://github.com/zeozila">github.com/zeozila</a></p>
       </section>
     </main>
 
-    <footer>
-      <p>Built with HTML, CSS &amp; JavaScript · Hosted on GitHub Pages</p>
+    <footer class="site-foot">
+      <div class="khee-band" aria-hidden="true"></div>
+      <p>Munkhbold Bilguun, Web Programming K0126002, Gachon University, 2026</p>
     </footer>
   </body>
 </html>
