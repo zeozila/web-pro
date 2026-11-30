@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Week 11 Friday — Components & Props — Munkhbold Bilguun</title>
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="../react-week.css" />
+    <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js" crossorigin></script>
+  </head>
+  <body>
+    <div class="page-content">
+      <nav>
+        <a href="../index.html">🏠 Home</a>
+        <a href="../week11_1/index.html">Previous</a>
+        <a href="../week12_1/index.html">Next</a>
+      </nav>
+
+      <div class="card-box">
+        <h1>Week 11 Friday — Components & Props</h1>
+        <p>Study guide exercises 1–3, plus the graded Task 11-A (StudentProfileCard, built with Vite).</p>
+        <p class="small">React 18 is loaded from a CDN and the JSX is compiled in the browser by Babel, so all the code is in this one file (View Source).</p>
+      </div>
+
+      <div id="root"></div>
+    </div>
+
+    <script type="text/babel" data-presets="react">
+// Exercise 1: avatarUrl has a default value
+function ProfileCard({ name, role, email, avatarUrl = 'https://picsum.photos/id/64/80/80' }) {
+  return (
+    <div className="profile">
+      <img src={avatarUrl} alt={'Avatar of ' + name} width="64" height="64" />
+      <div>
+        <h3>{name}</h3>
+        <p>{role}</p>
+        <a href={'mailto:' + email}>{email}</a>
+      </div>
+    </div>
+  );
+}
+
+// Exercise 2: conditional rendering based on type
+const notifications = [
+  { id: 1, type: 'success', message: 'Book search app deployed with GitHub Pages' },
+  { id: 2, type: 'warning', message: 'Final exam period starts December 8' },
+  { id: 3, type: 'info', message: 'New lecture notes: React Router' },
+];
+
+function NotificationItem({ type, message }) {
+  let icon = 'ℹ️';
+  if (type === 'success') icon = '✅';
+  else if (type === 'warning') icon = '⚠️';
+  return <li className={'note note-' + type}><span aria-hidden="true">{icon}</span> {message}</li>;
+}
+
+// Exercise 3: children is whatever goes between <Card> and </Card>
+function Card({ title, children }) {
+  return (
+    <div className="box">
+      <h3>{title}</h3>
+      {children}
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <div>
+      <Card title="Exercise 1 · ProfileCard">
+        <ProfileCard name="Munkhbold Bilguun" role="Computer Science student" email="bilguun@gachon.ac.kr" />
+        <ProfileCard name="Mashbat Temuulen" role="Teammate, Team 6" email="temuulen@gachon.ac.kr" />
+      </Card>
+
+      <Card title="Exercise 2 · Notifications">
+        <ul className="notes">
+          {notifications.map(n => <NotificationItem key={n.id} type={n.type} message={n.message} />)}
+        </ul>
+      </Card>
+
+      <Card title="Exercise 3 · props.children">
+        <p>This paragraph is the <code>children</code> of the Card.</p>
+      </Card>
+
+      <Card title="Task 11-A · StudentProfileCard (graded)">
+        <p>Vite + React project with <code>src/StudentProfileCard.jsx</code> (5 props) used 3 times in <code>App.jsx</code>.</p>
+        <p><a href="../week11/task11/">Open the live app</a> · <a href="https://github.com/zeozila/web-pro/tree/main/react/task11">Source code</a></p>
+      </Card>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+  </body>
+</html>

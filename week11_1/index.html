@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Week 11 Monday — Introduction to React — Munkhbold Bilguun</title>
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="../react-week.css" />
+    <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js" crossorigin></script>
+  </head>
+  <body>
+    <div class="page-content">
+      <nav>
+        <a href="../index.html">🏠 Home</a>
+        <a href="../week10_2/index.html">Previous</a>
+        <a href="../week11_2/index.html">Next</a>
+      </nav>
+
+      <div class="card-box">
+        <h1>Week 11 Monday — Introduction to React</h1>
+        <p>From the visual lecture: a page is built from small components (Navbar, Card, Footer, SignupButton) and the Card is reused.</p>
+        <p class="small">React 18 is loaded from a CDN and the JSX is compiled in the browser by Babel, so all the code is in this one file (View Source).</p>
+      </div>
+
+      <div id="root"></div>
+    </div>
+
+    <script type="text/babel" data-presets="react">
+// Each component is a function that returns JSX
+function Navbar() {
+  return (
+    <div className="box row" style={{ justifyContent: 'space-between' }}>
+      <strong>Bilguun's Page</strong>
+      <span>Home · Projects · Contact</span>
+    </div>
+  );
+}
+
+function SignupButton() {
+  const [joined, setJoined] = React.useState(false);
+  return (
+    <button onClick={() => setJoined(true)} disabled={joined}>
+      {joined ? 'Thanks for signing up!' : 'Sign up for updates'}
+    </button>
+  );
+}
+
+// The same Card is used twice with different content
+function Card(props) {
+  return (
+    <div className="box" style={{ flex: '1 1 240px' }}>
+      <h3>{props.title}</h3>
+      <p>{props.text}</p>
+      <button className="small-btn" style={{ marginLeft: 0 }}>Learn More</button>
+    </div>
+  );
+}
+
+function Footer() {
+  return <p className="small">© 2026 Munkhbold Bilguun · built with React components</p>;
+}
+
+function App() {
+  return (
+    <div>
+      <Navbar />
+      <div className="row" style={{ alignItems: 'stretch' }}>
+        <Card title="Web Programming" text="My weekly exercises from HTML to React." />
+        <Card title="SeoulBaatar" text="Our team's Korea ⇄ Mongolia travel guide." />
+      </div>
+      <div className="box">
+        <h3>JSX rules I learned</h3>
+        <ul>
+          <li>A component returns ONE parent element</li>
+          <li><code>className</code> instead of <code>class</code></li>
+          <li>JavaScript goes inside <code>{'{ }'}</code></li>
+          <li>Component names start with a capital letter</li>
+        </ul>
+        <SignupButton />
+      </div>
+      <Footer />
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+  </body>
+</html>

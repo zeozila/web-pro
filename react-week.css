@@ -1,0 +1,119 @@
+/* shared styles for my week10_x – week12_x React pages */
+.box {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin: 16px 0;
+}
+
+.box h2,
+.box h3 {
+  margin-top: 0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.row input {
+  flex: 1;
+  margin-top: 0;
+}
+
+.row button {
+  margin-top: 0;
+}
+
+.items {
+  padding-left: 20px;
+}
+
+.items li {
+  margin: 6px 0;
+}
+
+.small-btn {
+  padding: 2px 10px;
+  margin: 0 0 0 10px;
+  background: #6b7280;
+}
+
+.player {
+  background: #eef4ff;
+  border-radius: 8px;
+  padding: 10px 16px;
+}
+
+.player h4 {
+  margin: 0 0 6px;
+}
+
+.player button {
+  margin-right: 6px;
+}
+
+.profile {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.profile img {
+  border-radius: 50%;
+}
+
+.profile h3,
+.profile p {
+  margin: 0;
+}
+
+.notes {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.note {
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-bottom: 6px;
+}
+
+.note-success { background: #dcfce7; }
+.note-warning { background: #fef3c7; }
+.note-info { background: #e0eaff; }
+
+.error {
+  display: block;
+  color: #b91c1c;
+  font-size: 0.9rem;
+}
+
+.big {
+  font-size: 2.4rem;
+  font-weight: bold;
+  margin: 0;
+}
+
+label.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 16px;
+  font-weight: normal;
+}
+
+label.check input {
+  width: auto;
+  margin: 0;
+}
+
+button:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
