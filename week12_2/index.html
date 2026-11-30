@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Week 12 Friday — React Effects (useEffect) — Munkhbold Bilguun</title>
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="../react-week.css" />
+    <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js" crossorigin></script>
+  </head>
+  <body>
+    <div class="page-content">
+      <nav>
+        <a href="../index.html">🏠 Home</a>
+        <a href="../week12_1/index.html">Previous</a>
+        <a href="../week13_1/index.html">Next</a>
+      </nav>
+
+      <div class="card-box">
+        <h1>Week 12 Friday — React Effects (useEffect)</h1>
+        <p>Effects run after render: syncing the page title, fetching data when an id changes, and a timer that is cleaned up.</p>
+        <p class="small">React 18 is loaded from a CDN and the JSX is compiled in the browser by Babel, so all the code is in this one file (View Source).</p>
+      </div>
+
+      <div id="root"></div>
+    </div>
+
+    <script type="text/babel" data-presets="react">
+const { useState, useEffect } = React;
+
+// Exercise 1: sync document.title with state
+function TitleSync() {
+  const [text, setText] = useState('');
+  useEffect(() => {
+    document.title = text ? 'Typing: ' + text : 'Week 12 Friday — Munkhbold Bilguun';
+  }, [text]);
+  return (
+    <div className="box">
+      <h3>Exercise 1 · Page title sync</h3>
+      <label htmlFor="t">Type and watch the browser tab:</label>
+      <input id="t" value={text} onChange={e => setText(e.target.value)} />
+    </div>
+  );
+}
+
+// Exercise 2: fetch with loading and error states, re-run when userId changes
+function UserCard() {
+  const [userId, setUserId] = useState(1);
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    let ignore = false;            // ignore late answers from an old userId
+    setLoading(true);
+    setError(null);
+    fetch('https://jsonplaceholder.typicode.com/users/' + userId)
+      .then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+      .then(data => { if (!ignore) setUser(data); })
+      .catch(err => { if (!ignore) setError(err.message); })
+      .finally(() => { if (!ignore) setLoading(false); });
+    return () => { ignore = true; };
+  }, [userId]);
+
+  return (
+    <div className="box">
+      <h3>Exercise 2 · Fetch a user</h3>
+      <div className="row">
+        <button onClick={() => setUserId(id => Math.max(1, id - 1))}>◀ Prev</button>
+        <span>User #{userId}</span>
+        <button onClick={() => setUserId(id => Math.min(10, id + 1))}>Next ▶</button>
+      </div>
+      {loading && <p>Loading…</p>}
+      {error && <p className="error">Error: {error}</p>}
+      {!loading && !error && user && (
+        <ul>
+          <li><strong>Name:</strong> {user.name}</li>
+          <li><strong>Email:</strong> {user.email}</li>
+          <li><strong>City:</strong> {user.address.city}</li>
+        </ul>
+      )}
+    </div>
+  );
+}
+
+// Exercise 3: setInterval + clearInterval in the cleanup
+function Stopwatch() {
+  const [seconds, setSeconds] = useState(0);
+  const [running, setRunning] = useState(false);
+
+  useEffect(() => {
+    if (!running) return;
+    const id = setInterval(() => setSeconds(s => s + 1), 1000);
+    return () => clearInterval(id);
+  }, [running]);
+
+  const mm = String(Math.floor(seconds / 60)).padStart(2, '0');
+  const ss = String(seconds % 60).padStart(2, '0');
+  return (
+    <div className="box">
+      <h3>Exercise 3 · Stopwatch</h3>
+      <p className="big">{mm}:{ss}</p>
+      <div className="row">
+        <button onClick={() => setRunning(true)} disabled={running}>Start</button>
+        <button onClick={() => setRunning(false)} disabled={!running}>Stop</button>
+        <button onClick={() => { setRunning(false); setSeconds(0); }}>Reset</button>
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  return (<div><TitleSync /><UserCard /><Stopwatch /></div>);
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+  </body>
+</html>

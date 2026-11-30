@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Week 12 Monday — React State (useState) — Munkhbold Bilguun</title>
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="../react-week.css" />
+    <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js" crossorigin></script>
+  </head>
+  <body>
+    <div class="page-content">
+      <nav>
+        <a href="../index.html">🏠 Home</a>
+        <a href="../week11_2/index.html">Previous</a>
+        <a href="../week12_2/index.html">Next</a>
+      </nav>
+
+      <div class="card-box">
+        <h1>Week 12 Monday — React State (useState)</h1>
+        <p>Toggle with boolean state, a list stored in an array, and state lifted up to a parent.</p>
+        <p class="small">React 18 is loaded from a CDN and the JSX is compiled in the browser by Babel, so all the code is in this one file (View Source).</p>
+      </div>
+
+      <div id="root"></div>
+    </div>
+
+    <script type="text/babel" data-presets="react">
+const { useState } = React;
+
+// Exercise 1: boolean state
+function ToggleDetail() {
+  const [isVisible, setIsVisible] = useState(false);
+  return (
+    <div className="box">
+      <h3>Exercise 1 · Toggle visibility</h3>
+      <button onClick={() => setIsVisible(prev => !prev)}>
+        {isVisible ? 'Hide details' : 'Show details'}
+      </button>
+      {isVisible && <p>When state changes, React runs the component again and updates only what changed.</p>}
+    </div>
+  );
+}
+
+// Exercise 2: array state — always make a NEW array, never push()
+function TaskList() {
+  const [tasks, setTasks] = useState([]);
+  const [input, setInput] = useState('');
+
+  function addTask() {
+    if (!input.trim()) return;
+    setTasks(prev => [...prev, { id: Date.now(), text: input.trim() }]);
+    setInput('');
+  }
+
+  return (
+    <div className="box">
+      <h3>Exercise 2 · Add &amp; remove items</h3>
+      <div className="row">
+        <input value={input} onChange={e => setInput(e.target.value)}
+               onKeyDown={e => e.key === 'Enter' && addTask()}
+               placeholder="e.g. Study for the final" aria-label="New task" />
+        <button onClick={addTask}>Add</button>
+      </div>
+      <ul className="items">
+        {tasks.map(t => (
+          <li key={t.id}>
+            {t.text}
+            <button className="small-btn" aria-label={'Remove ' + t.text}
+                    onClick={() => setTasks(prev => prev.filter(x => x.id !== t.id))}>✕</button>
+          </li>
+        ))}
+      </ul>
+      {tasks.length === 0 && <p className="small">No tasks yet.</p>}
+    </div>
+  );
+}
+
+// Exercise 3: parent owns the state, children get props + callbacks
+function PlayerScore({ name, score, onIncrement, onDecrement }) {
+  return (
+    <div className="player">
+      <h4>{name}: {score}</h4>
+      <button onClick={onDecrement}>−</button>
+      <button onClick={onIncrement}>+</button>
+    </div>
+  );
+}
+
+function ScoreBoard() {
+  const [scores, setScores] = useState({ bilguun: 0, temuulen: 0 });
+  const change = (who, n) => setScores(prev => ({ ...prev, [who]: prev[who] + n }));
+  return (
+    <div className="box">
+      <h3>Exercise 3 · Lifting state up</h3>
+      <div className="row">
+        <PlayerScore name="Bilguun" score={scores.bilguun}
+          onIncrement={() => change('bilguun', 1)} onDecrement={() => change('bilguun', -1)} />
+        <PlayerScore name="Temuulen" score={scores.temuulen}
+          onIncrement={() => change('temuulen', 1)} onDecrement={() => change('temuulen', -1)} />
+      </div>
+      <p><strong>Total: {scores.bilguun + scores.temuulen}</strong></p>
+    </div>
+  );
+}
+
+function App() {
+  return (<div><ToggleDetail /><TaskList /><ScoreBoard /></div>);
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+  </body>
+</html>
