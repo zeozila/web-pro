@@ -1,0 +1,15 @@
+/* made on the feature-style branch, then merged into main */
+body {
+  font-family: sans-serif;
+}
+
+.terminal {
+  background: #1e293b;
+  color: #a7f3d0;
+  padding: 14px 16px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-family: Consolas, monospace;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
