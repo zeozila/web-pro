@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E2 – Hover Card</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #f1f5f9;
+      padding: 24px;
+    }
+
+    .card {
+      width: 280px;
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      /* transition is on the normal state, so it animates in AND out */
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 24px rgba(13, 148, 136, 0.35);
+    }
+  </style>
+</head>
+<body>
+  <a href="index.html">← Week 3 Friday</a>
+  <h1>Hover over the card</h1>
+
+  <div class="card">
+    <h2>Web Programming</h2>
+    <p>The card lifts up and gets a teal shadow.</p>
+  </div>
+</body>
+</html>

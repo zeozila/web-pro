@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E6 – Responsive Grid</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --accent: #0d9488;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #e2e8f0;
+        --accent: #2dd4bf;
+      }
+    }
+
+    body {
+      font-family: sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    /* mobile first: 1 column */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    /* 640px and wider: 3 columns */
+    @media (min-width: 640px) {
+      .grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border-top: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 18px;
+      transition: transform 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card::before {
+      font-size: 1.8rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .html::before { content: "📄"; }
+    .css::before  { content: "🎨"; }
+    .js::before   { content: "⚡"; }
+  </style>
+</head>
+<body>
+  <a href="index.html">← Week 3 Friday</a>
+  <h1>What I'm Learning</h1>
+
+  <div class="grid">
+    <div class="card html"><h3>HTML</h3><p>Structure of the page.</p></div>
+    <div class="card css"><h3>CSS</h3><p>How the page looks.</p></div>
+    <div class="card js"><h3>JavaScript</h3><p>How the page behaves.</p></div>
+  </div>
+</body>
+</html>

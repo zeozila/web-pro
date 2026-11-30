@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E1 – Position the Badge</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 24px;
+    }
+
+    .card {
+      position: relative;            /* the badge is positioned inside THIS box */
+      width: 280px;
+      height: 180px;
+      background: white;
+      border: 2px solid #0d9488;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #0d9488;
+      color: white;
+      font-size: 0.8rem;
+      font-weight: bold;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <a href="index.html">← Week 3 Friday</a>
+
+  <div class="card">
+    <span class="badge">SALE</span>
+    <h2>Mechanical Keyboard</h2>
+    <p>Student price: ₩59,000</p>
+  </div>
+</body>
+</html>

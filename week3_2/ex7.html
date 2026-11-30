@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E7 – Munkhbold Bilguun</title>
+  <style>
+    /* 1) variables + dark mode */
+    :root {
+      --primary: #1a56db;
+      --accent: #7c3aed;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #1a1a2e;
+      --radius: 12px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --primary: #60a5fa;
+        --accent: #a78bfa;
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #e2e8f0;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* 2) fixed navigation */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 24px;
+      background: #1e293b;
+      z-index: 10;
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      margin-left: 16px;
+    }
+
+    .navbar a:hover {
+      color: #14b8a6;
+    }
+
+    /* 3) hero with fade-in */
+    .hero {
+      padding: 120px 24px 60px;
+      text-align: center;
+      animation: fadeIn 1s ease-out;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      margin: 0 0 8px;
+      color: var(--primary);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    section {
+      padding: 0 24px 40px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* 5) sticky heading – sticks under the fixed nav */
+    .sticky-title {
+      position: sticky;
+      top: 56px;
+      background: var(--bg);
+      padding: 10px 0;
+      margin: 0;
+      z-index: 5;
+    }
+
+    /* 4) responsive grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .skill {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      border-top: 4px solid var(--accent);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .skill:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(26, 86, 219, 0.2);
+    }
+
+    .skill::before {
+      display: block;
+      font-size: 1.8rem;
+    }
+
+    .s-html::before  { content: "📄"; }
+    .s-css::before   { content: "🎨"; }
+    .s-js::before    { content: "⚡"; }
+    .s-git::before   { content: "🌿"; }
+    .s-react::before { content: "⚛️"; }
+    .s-c::before     { content: "💻"; }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html">← Week 3</a>
+    <div>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <h1>Munkhbold Bilguun</h1>
+    <p>Computer Science · Gachon University · 2nd year</p>
+  </header>
+
+  <section id="skills">
+    <h2 class="sticky-title">My Skills</h2>
+    <div class="grid">
+      <div class="skill s-html"><h3>HTML</h3><p>Semantic page structure.</p></div>
+      <div class="skill s-css"><h3>CSS</h3><p>Flexbox, Grid, animations.</p></div>
+      <div class="skill s-js"><h3>JavaScript</h3><p>DOM and events.</p></div>
+      <div class="skill s-git"><h3>Git</h3><p>Commits, branches, GitHub.</p></div>
+      <div class="skill s-react"><h3>React</h3><p>Learning it this semester.</p></div>
+      <div class="skill s-c"><h3>Programming</h3><p>Computer Science basics.</p></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2 class="sticky-title">About</h2>
+    <p>I made this page to practise everything from the Week 3 Friday class: variables, fixed and sticky positioning, keyframes, grid and pseudo-elements.</p>
+    <p style="height: 400px">Scroll to see the sticky headings stay under the nav bar.</p>
+  </section>
+</body>
+</html>
