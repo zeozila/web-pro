@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Week 10 Friday — GitHub Pages &amp; Deployment</title>
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="../week10_1/style.css" />
+  </head>
+  <body>
+    <div class="page-content">
+      <nav>
+        <a href="../index.html">🏠 Home</a>
+        <a href="../week10_1/index.html">Previous</a>
+        <a href="../week11_1/index.html">Next</a>
+      </nav>
+
+      <div class="card-box">
+        <h1>Week 10 Friday — GitHub Pages &amp; Deployment</h1>
+        <p>Homework: my Book Search App from the Week 6–7 lab, deployed with GitHub Pages.</p>
+        <a class="link-button" href="book-search/">Open the Book Search App</a>
+        <p class="small">Live URL: https://zeozila.github.io/web-pro/week10_2/book-search/</p>
+      </div>
+
+      <div class="card-box">
+        <h2>E1 — Enable GitHub Pages</h2>
+        <p>Settings → Pages → Build and deployment → Source: <em>Deploy from a branch</em> → Branch: <code>main</code>, folder <code>/ (root)</code> → Save.</p>
+        <p>My site: <a href="https://zeozila.github.io/web-pro/">https://zeozila.github.io/web-pro/</a></p>
+      </div>
+
+      <div class="card-box">
+        <h2>E2 — What a 404 looks like</h2>
+        <p>Before I had a 404.html, a wrong URL showed GitHub's default "404 — File not found" page. It works, but it is not friendly: there is no link back and it doesn't look like my site.</p>
+        <a class="link-button" href="../this-page-does-not-exist.html">Try a page that doesn't exist</a>
+      </div>
+
+      <div class="card-box">
+        <h2>E3 — Custom 404 page</h2>
+<pre class="terminal">$ # created 404.html in the root of the repo
+$ git add 404.html
+$ git commit -m "Add custom 404 page"
+$ git push</pre>
+        <p>GitHub Pages automatically serves <code>404.html</code> for any missing page. Mine is here: <a href="../404.html">404.html</a></p>
+      </div>
+
+      <div class="card-box">
+        <h2>Deployment checklist I followed</h2>
+        <ul>
+          <li><code>index.html</code> is in the root of the site / app folder</li>
+          <li>Only relative paths like <code>../style.css</code>, no <code>/style.css</code> or <code>C:\Users\...</code></li>
+          <li>File names in lowercase, because the server is case-sensitive</li>
+          <li>Removed debug <code>console.log</code> calls</li>
+          <li>Tested the live link in an incognito window</li>
+        </ul>
+      </div>
+    </div>
+  </body>
+</html>

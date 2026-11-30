@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Search — Munkhbold Bilguun</title>
+    <link rel="stylesheet" href="../../style.css" />
+    <style>
+      .search-row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .search-row input {
+        flex: 1;
+        min-width: 200px;
+        max-width: none;
+        margin-top: 0;
+      }
+
+      .search-row button {
+        margin-top: 0;
+      }
+
+      #status.error {
+        color: #dc2626;
+        font-weight: bold;
+      }
+
+      .books {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 16px;
+        margin-top: 18px;
+      }
+
+      .book {
+        background: #fff;
+        border: 1px solid #dfe7ff;
+        border-radius: 8px;
+        padding: 10px;
+      }
+
+      .book img,
+      .book .no-cover {
+        width: 100%;
+        aspect-ratio: 2 / 3;
+        object-fit: cover;
+        border-radius: 4px;
+        background: #e8eefc;
+      }
+
+      .book .no-cover {
+        display: grid;
+        place-items: center;
+        color: #64748b;
+        font-size: 0.85rem;
+      }
+
+      .book h3 {
+        font-size: 0.95rem;
+        margin: 8px 0 2px;
+      }
+
+      .book p {
+        font-size: 0.8rem;
+        color: #555;
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-content">
+      <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../index.html">Week 10 Friday</a>
+      </nav>
+
+      <div class="card-box">
+        <h1>📚 Book Search</h1>
+        <p>Search millions of books with the Open Library API.</p>
+
+        <form class="search-row" id="search-form">
+          <label for="q" class="small" style="width:100%;margin:0">Title, author or topic</label>
+          <input id="q" placeholder="e.g. the little prince" required />
+          <button type="submit">Search</button>
+        </form>
+
+        <p id="status" aria-live="polite"></p>
+        <div class="books" id="books"></div>
+      </div>
+    </div>
+
+    <script>
+      const form = document.getElementById('search-form');
+      const statusEl = document.getElementById('status');
+      const booksEl = document.getElementById('books');
+
+      function setStatus(text, isError) {
+        statusEl.textContent = text;
+        statusEl.classList.toggle('error', Boolean(isError));
+      }
+
+      function bookCard(doc) {
+        const div = document.createElement('div');
+        div.className = 'book';
+
+        if (doc.cover_i) {
+          const img = document.createElement('img');
+          img.src = 'https://covers.openlibrary.org/b/id/' + doc.cover_i + '-M.jpg';
+          img.alt = 'Cover of ' + doc.title;
+          img.loading = 'lazy';
+          div.appendChild(img);
+        } else {
+          const empty = document.createElement('div');
+          empty.className = 'no-cover';
+          empty.textContent = 'No cover';
+          div.appendChild(empty);
+        }
+
+        const h3 = document.createElement('h3');
+        h3.textContent = doc.title;
+        const p = document.createElement('p');
+        const author = doc.author_name ? doc.author_name[0] : 'Unknown author';
+        p.textContent = author + (doc.first_publish_year ? ', ' + doc.first_publish_year : '');
+        div.append(h3, p);
+        return div;
+      }
+
+      async function searchBooks(query) {
+        setStatus('Searching…');
+        booksEl.innerHTML = '';
+        try {
+          const res = await fetch('https://openlibrary.org/search.json?q=' +
+                                  encodeURIComponent(query) + '&limit=12');
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+
+          if (data.docs.length === 0) {
+            setStatus('No books found. Try a different word.');
+            return;
+          }
+          data.docs.forEach(function (doc) {
+            booksEl.appendChild(bookCard(doc));
+          });
+          setStatus(data.numFound.toLocaleString() + ' results, showing the first ' + data.docs.length + '.');
+        } catch (err) {
+          setStatus('Search failed (' + err.message + '). Check your connection and try again.', true);
+        }
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        searchBooks(document.getElementById('q').value.trim());
+      });
+    </script>
+  </body>
+</html>
