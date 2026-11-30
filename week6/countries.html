@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Week 6: Country Facts (REST Countries)</title>
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="api.css" />
+    <style>
+      td img {
+        width: 40px;
+        border: 1px solid #ddd;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-content">
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="index.html">Week 6</a>
+      </nav>
+
+      <div class="card-box">
+        <h1>App 6 — Country Facts</h1>
+        <p>Compare countries with REST Countries. The results go into a table.</p>
+
+        <form class="row" id="search-form">
+          <label>Country name
+            <input id="query" value="mongolia" required />
+          </label>
+          <button type="submit">Add to table</button>
+        </form>
+
+        <p class="status" id="status"></p>
+        <table>
+          <thead>
+            <tr><th>Flag</th><th>Country</th><th>Capital</th><th>Population</th><th>Region</th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <script src="api-helper.js"></script>
+    <script>
+      const statusEl = document.getElementById('status');
+      const rows = document.getElementById('rows');
+
+      async function addCountry(name) {
+        setStatus(statusEl, 'Loading…');
+        try {
+          const list = await getJSON('https://restcountries.com/v3.1/name/' + encodeURIComponent(name) +
+                                     '?fields=name,capital,population,region,flags');
+          const c = list[0];
+          const tr = document.createElement('tr');
+          tr.innerHTML = '<td><img></td><td></td><td></td><td></td><td></td>';
+          tr.querySelector('img').src = c.flags.png;
+          tr.querySelector('img').alt = 'Flag of ' + c.name.common;
+          tr.children[1].textContent = c.name.common;
+          tr.children[2].textContent = (c.capital || ['—'])[0];
+          tr.children[3].textContent = c.population.toLocaleString();
+          tr.children[4].textContent = c.region;
+          rows.appendChild(tr);
+          setStatus(statusEl, '');
+        } catch (err) {
+          setStatus(statusEl, 'Could not find "' + name + '".', true);
+        }
+      }
+
+      document.getElementById('search-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        addCountry(document.getElementById('query').value.trim());
+      });
+
+      // start with the two countries from my team project
+      addCountry('mongolia').then(function () { addCountry('south korea'); });
+    </script>
+  </body>
+</html>

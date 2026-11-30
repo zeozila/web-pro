@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Week 6: Random User</title>
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="api.css" />
+    <style>
+      .person img {
+        border-radius: 50%;
+        width: 96px;
+        height: 96px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-content">
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="index.html">Week 6</a>
+      </nav>
+
+      <div class="card-box">
+        <h1>App 4 — Random Classmates</h1>
+        <p>Makes fake profile cards with randomuser.me. Useful for testing a layout before real data exists.</p>
+
+        <div class="row">
+          <label>How many
+            <select id="count">
+              <option>3</option><option selected>6</option><option>9</option>
+            </select>
+          </label>
+          <button id="load">Generate</button>
+        </div>
+
+        <p class="status" id="status"></p>
+        <div class="grid-list" id="people"></div>
+      </div>
+    </div>
+
+    <script src="api-helper.js"></script>
+    <script>
+      const statusEl = document.getElementById('status');
+      const peopleEl = document.getElementById('people');
+
+      async function loadPeople() {
+        const n = document.getElementById('count').value;
+        setStatus(statusEl, 'Loading…');
+        peopleEl.innerHTML = '';
+        try {
+          const data = await getJSON('https://randomuser.me/api/?results=' + n);
+          data.results.forEach(function (u) {
+            const div = document.createElement('div');
+            div.className = 'item person';
+            const img = document.createElement('img');
+            img.src = u.picture.large;
+            img.alt = 'Photo of ' + u.name.first;
+            const h3 = document.createElement('h3');
+            h3.textContent = u.name.first + ' ' + u.name.last;
+            const p = document.createElement('p');
+            p.textContent = u.location.country + ' · ' + u.email;
+            div.append(img, h3, p);
+            peopleEl.appendChild(div);
+          });
+          setStatus(statusEl, '');
+        } catch (err) {
+          setStatus(statusEl, 'Could not load users: ' + err.message, true);
+        }
+      }
+
+      document.getElementById('load').addEventListener('click', loadPeople);
+    </script>
+  </body>
+</html>

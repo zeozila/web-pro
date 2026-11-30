@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Week 6: Pokédex (PokéAPI)</title>
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="api.css" />
+  </head>
+  <body>
+    <div class="page-content">
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="index.html">Week 6</a>
+      </nav>
+
+      <div class="card-box">
+        <h1>App 5 — Mini Pokédex</h1>
+        <p>Search a Pokémon by name or number with PokéAPI. Try <em>pikachu</em>, <em>eevee</em> or <em>25</em>.</p>
+
+        <form class="row" id="search-form">
+          <label>Name or number
+            <input id="query" value="pikachu" required />
+          </label>
+          <button type="submit">Search</button>
+        </form>
+
+        <p class="status" id="status"></p>
+        <div class="demo-box result" id="result" hidden>
+          <img id="sprite" alt="" width="120" height="120" />
+          <h2 id="name"></h2>
+          <p id="types"></p>
+          <p id="size"></p>
+        </div>
+      </div>
+    </div>
+
+    <script src="api-helper.js"></script>
+    <script>
+      const statusEl = document.getElementById('status');
+
+      async function search(e) {
+        e.preventDefault();
+        const q = document.getElementById('query').value.trim().toLowerCase();
+        setStatus(statusEl, 'Loading…');
+        document.getElementById('result').hidden = true;
+        try {
+          const p = await getJSON('https://pokeapi.co/api/v2/pokemon/' + encodeURIComponent(q));
+          document.getElementById('sprite').src = p.sprites.front_default;
+          document.getElementById('sprite').alt = p.name;
+          document.getElementById('name').textContent = '#' + p.id + ' ' + p.name;
+          document.getElementById('types').textContent =
+            'Type: ' + p.types.map(function (t) { return t.type.name; }).join(', ');
+          document.getElementById('size').textContent =
+            'Height ' + p.height / 10 + ' m, weight ' + p.weight / 10 + ' kg';
+          document.getElementById('result').hidden = false;
+          setStatus(statusEl, '');
+        } catch (err) {
+          // a wrong name gives 404 → res.ok is false → my helper throws
+          setStatus(statusEl, 'No Pokémon found for "' + q + '".', true);
+        }
+      }
+
+      document.getElementById('search-form').addEventListener('submit', search);
+    </script>
+  </body>
+</html>

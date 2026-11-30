@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Week 6: Posts Reader (JSONPlaceholder)</title>
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="api.css" />
+  </head>
+  <body>
+    <div class="page-content">
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="index.html">Week 6</a>
+      </nav>
+
+      <div class="card-box">
+        <h1>App 2 — Posts Reader</h1>
+        <p>Loads practice blog posts from JSONPlaceholder. Pick a user to see only their posts.</p>
+
+        <div class="row">
+          <label>User
+            <select id="user">
+              <option value="">All users</option>
+              <option>1</option><option>2</option><option>3</option>
+              <option>4</option><option>5</option>
+            </select>
+          </label>
+          <button id="load">Load posts</button>
+        </div>
+
+        <p class="status" id="status"></p>
+        <div class="grid-list" id="posts"></div>
+      </div>
+    </div>
+
+    <script src="api-helper.js"></script>
+    <script>
+      const statusEl = document.getElementById('status');
+      const postsEl = document.getElementById('posts');
+
+      async function loadPosts() {
+        const user = document.getElementById('user').value;
+        let url = 'https://jsonplaceholder.typicode.com/posts?_limit=9';
+        if (user) url += '&userId=' + user;
+
+        setStatus(statusEl, 'Loading…');
+        postsEl.innerHTML = '';
+        try {
+          const posts = await getJSON(url);
+          posts.forEach(function (post) {
+            const div = document.createElement('div');
+            div.className = 'item';
+            const h3 = document.createElement('h3');
+            h3.textContent = post.title;
+            const p = document.createElement('p');
+            p.textContent = post.body;
+            div.append(h3, p);
+            postsEl.appendChild(div);
+          });
+          setStatus(statusEl, posts.length + ' posts loaded.');
+        } catch (err) {
+          setStatus(statusEl, 'Could not load posts: ' + err.message, true);
+        }
+      }
+
+      document.getElementById('load').addEventListener('click', loadPosts);
+    </script>
+  </body>
+</html>

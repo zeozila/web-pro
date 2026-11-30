@@ -1,0 +1,43 @@
+/* small extra styles for the Week 6 API apps */
+.status.error {
+  color: #dc2626;
+  font-weight: bold;
+}
+
+.result {
+  margin-top: 14px;
+}
+
+.grid-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.grid-list .item {
+  background: #f7f9ff;
+  border: 1px solid #dfe7ff;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.grid-list .item img {
+  max-width: 100%;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.row input,
+.row select {
+  max-width: 260px;
+}
+
+.row button {
+  margin-top: 0;
+}
