@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Week 9 Friday — Web Performance (Munkhbold Bilguun)</title>
+    <link rel="stylesheet" href="../style.css" />
+
+    <!-- E3: scripts in <head>, but they don't block rendering anymore -->
+    <script src="perf-app.js" defer></script>
+    <script src="perf-analytics.js" async></script>
+
+    <style>
+      .photo {
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin: 8px 0;
+      }
+
+      #status {
+        padding: 12px;
+        border-radius: 8px;
+      }
+
+      .ok {
+        background: #dcfce7;
+        color: #166534;
+      }
+
+      .pending {
+        background: #fef3c7;
+        color: #92400e;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-content">
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../week9_1/index.html">Previous</a>
+        <a href="../week10_1/index.html">Next</a>
+      </nav>
+
+      <div class="card-box">
+        <h1>Week 9 Friday — Web Performance</h1>
+        <p>Open DevTools → Network to see the lazy images load only when you scroll down.</p>
+        <p id="status" class="pending">Waiting for app script…</p>
+        <p class="small" id="analytics-status">Analytics: not loaded yet</p>
+      </div>
+
+      <!-- E2 -->
+      <div class="card-box">
+        <h2>E2 — &lt;picture&gt; with WebP + srcset</h2>
+        <picture>
+          <source type="image/webp"
+                  srcset="https://picsum.photos/id/1043/400/200.webp 400w, https://picsum.photos/id/1043/800/400.webp 800w"
+                  sizes="(max-width: 480px) 400px, 800px" />
+          <img class="photo"
+               src="https://picsum.photos/id/1043/800/400.jpg"
+               srcset="https://picsum.photos/id/1043/400/200.jpg 400w, https://picsum.photos/id/1043/800/400.jpg 800w"
+               sizes="(max-width: 480px) 400px, 800px"
+               width="800" height="400" fetchpriority="high"
+               alt="Green hills and a lake on a sunny day" />
+        </picture>
+        <p class="small">The browser picks WebP if it supports it, and the smaller 400px file on phones. This is the hero image, so it is NOT lazy and has fetchpriority="high".</p>
+      </div>
+
+      <!-- E1 -->
+      <div class="card-box">
+        <h2>E1 — Lazy images with width/height</h2>
+        <p>Width and height stop layout shift (CLS). Images below the fold get <code>loading="lazy"</code>.</p>
+        <img class="photo" src="https://picsum.photos/id/1015/1200/800" width="1200" height="800"
+             loading="lazy" alt="River between mountains" />
+        <img class="photo" src="https://picsum.photos/id/1016/1200/800" width="1200" height="800"
+             loading="lazy" alt="Rocky canyon landscape" />
+      </div>
+
+      <div class="card-box">
+        <h2>My checklist</h2>
+        <table>
+          <tr><th>Problem</th><th>Fix</th></tr>
+          <tr><td>Script in &lt;head&gt; blocks HTML</td><td><code>defer</code> for the app (needs DOM), <code>async</code> for analytics (independent)</td></tr>
+          <tr><td>Big images load at once</td><td><code>loading="lazy"</code> below the fold</td></tr>
+          <tr><td>Page jumps when images load</td><td><code>width</code> + <code>height</code> attributes</td></tr>
+          <tr><td>JPEG is heavy</td><td><code>&lt;picture&gt;</code> with WebP source</td></tr>
+          <tr><td>Phone downloads desktop image</td><td><code>srcset</code> + <code>sizes</code></td></tr>
+        </table>
+      </div>
+    </div>
+  </body>
+</html>

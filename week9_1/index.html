@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Week 9 Monday — Web Accessibility (Munkhbold Bilguun)</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+      .skip-link {
+        position: absolute;
+        left: -9999px;
+      }
+
+      .skip-link:focus {
+        left: 20px;
+        top: 10px;
+        background: #1a1a2e;
+        color: white;
+        padding: 8px 14px;
+        border-radius: 6px;
+      }
+
+      .btn-green {
+        background: #1a7f5a;
+      }
+
+      .btn-green:hover {
+        background: #146548;
+      }
+
+      /* visible focus ring for keyboard users */
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible {
+        outline: 3px solid #f59e0b;
+        outline-offset: 3px;
+      }
+
+      .close-btn {
+        background: #dc2626;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        margin-left: 12px;
+      }
+
+      .img-box {
+        width: 100%;
+        max-width: 360px;
+        border-radius: 8px;
+        display: block;
+        margin: 8px 0 4px;
+      }
+
+      .error-text {
+        color: #b91c1c;
+        font-size: 0.9rem;
+      }
+
+      .before-after td:first-child {
+        font-family: monospace;
+        color: #b91c1c;
+      }
+
+      .before-after td:last-child {
+        font-family: monospace;
+        color: #15803d;
+      }
+    </style>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <div class="page-content">
+      <nav aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <a href="../week9_2/index.html">Next: Week 9 Friday</a>
+      </nav>
+
+      <main id="main">
+        <div class="card-box">
+          <h1>Week 9 Monday — Web Accessibility</h1>
+          <p>Try this page with only the keyboard: press <kbd>Tab</kbd> to move and <kbd>Enter</kbd> to click. The first Tab shows a "Skip to main content" link.</p>
+        </div>
+
+        <!-- E1 -->
+        <section class="card-box" aria-labelledby="e1-title">
+          <h2 id="e1-title">E1 — div button → real &lt;button&gt;</h2>
+          <button type="button" class="btn-green" id="submit-demo">Submit form</button>
+          <button type="button" class="close-btn" aria-label="Close" id="close-demo">✕</button>
+          <p id="result" class="small" aria-live="polite"></p>
+
+          <table class="before-after">
+            <tr><th>Before</th><th>After</th></tr>
+            <tr><td>&lt;div class="btn" onclick&gt;</td><td>&lt;button type="button"&gt;</td></tr>
+            <tr><td>no focus style</td><td>:focus-visible outline</td></tr>
+            <tr><td>&lt;button&gt;✕&lt;/button&gt;</td><td>aria-label="Close"</td></tr>
+          </table>
+        </section>
+
+        <!-- E2 -->
+        <section class="card-box" aria-labelledby="e2-title">
+          <h2 id="e2-title">E2 — Good alt text</h2>
+
+          <img class="img-box" src="https://picsum.photos/id/1031/720/300" width="720" height="300"
+               alt="Tall city buildings under a blue sky, similar to the view near Gachon University campus" />
+          <p class="small">1. Informational photo → describe what it shows.</p>
+
+          <img class="img-box" src="https://picsum.photos/id/1018/720/60" width="720" height="60" alt="" />
+          <p class="small">2. Decorative divider → <code>alt=""</code> so screen readers skip it.</p>
+
+          <a href="../index.html">
+            <img class="img-box" style="max-width:120px" src="https://picsum.photos/id/0/120/60"
+                 width="120" height="60" alt="Bilguun's portfolio – home page" />
+          </a>
+          <p class="small">3. Image inside a link → alt says where the link goes.</p>
+
+          <figure>
+            <div role="img" aria-label="Bar chart: hours I studied per week – HTML 4, CSS 6, JavaScript 9, React 7"
+                 style="display:flex;align-items:flex-end;gap:10px;height:120px;max-width:360px">
+              <div style="background:#1a56db;width:60px;height:44%"></div>
+              <div style="background:#1a56db;width:60px;height:66%"></div>
+              <div style="background:#1a56db;width:60px;height:100%"></div>
+              <div style="background:#1a56db;width:60px;height:77%"></div>
+            </div>
+            <figcaption class="small">4. Chart → short summary of the data (HTML 4h, CSS 6h, JS 9h, React 7h).</figcaption>
+          </figure>
+        </section>
+
+        <!-- E3 -->
+        <section class="card-box" aria-labelledby="e3-title">
+          <h2 id="e3-title">E3 — Fixing a broken sign-up form</h2>
+          <form onsubmit="event.preventDefault()">
+            <button type="button" class="btn-green" aria-label="Search">🔍</button>
+
+            <label for="email-field">Email address</label>
+            <input type="email" id="email-field" placeholder="name@gachon.ac.kr"
+                   aria-describedby="email-error" />
+            <p class="error-text" id="email-error">⚠ Error: please enter a valid email address.</p>
+
+            <button type="submit">Sign up</button>
+          </form>
+
+          <ul>
+            <li>Icon-only button got <code>aria-label="Search"</code></li>
+            <li>Input got a real <code>&lt;label for&gt;</code> (placeholder is not a label)</li>
+            <li>Error is not only red: it has "⚠ Error:" text and is linked with <code>aria-describedby</code></li>
+            <li>Image link has descriptive alt text (see E2 #3)</li>
+          </ul>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const result = document.getElementById("result");
+      document.getElementById("submit-demo").addEventListener("click", function () {
+        result.textContent = "✅ Submit activated (works with mouse and keyboard)";
+      });
+      document.getElementById("close-demo").addEventListener("click", function () {
+        result.textContent = "✅ Close activated";
+      });
+    </script>
+  </body>
+</html>
