@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Week 10 Monday — Git (Munkhbold Bilguun)</title>
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page-content">
+      <nav>
+        <a href="../index.html">🏠 Home</a>
+        <a href="../week9_2/index.html">Previous</a>
+        <a href="../week10_2/index.html">Next: Week 10 Friday</a>
+      </nav>
+
+      <!-- Homework step 3: index.html with my name and date -->
+      <div class="card-box">
+        <h1>Hello Git — Munkhbold Bilguun</h1>
+        <p>Student ID 202537630 · Week 10 Monday (Git &amp; version control) · November 30, 2026</p>
+        <p>This folder is my Week 10 Monday work. The commands below are the ones I ran for this repository, and the results can be checked in its <a href="https://github.com/zeozila/web-pro/commits/main">commit history</a>.</p>
+      </div>
+
+      <div class="card-box">
+        <h2>E1 — First repository and first commit</h2>
+<pre class="terminal">$ git init
+$ git status                 # index.html is "Untracked"
+$ git add index.html
+$ git commit -m "Add Week 10 Monday Git page"
+$ git log --oneline</pre>
+        <p>Working directory → <code>git add</code> → staging area → <code>git commit</code> → local history.</p>
+      </div>
+
+      <div class="card-box">
+        <h2>E2 — Branch and merge</h2>
+<pre class="terminal">$ git checkout -b feature-style
+$ # created week10_1/style.css on this branch
+$ git add week10_1/style.css
+$ git commit -m "Add basic stylesheet for week 10 Monday"
+$ git checkout main          # style.css is gone on main!
+$ git merge --no-ff feature-style
+$ ls week10_1                # index.html  style.css</pre>
+        <p>The dark terminal boxes on this page come from <code>style.css</code>, which was made on the <strong>feature-style</strong> branch and merged into <strong>main</strong>. You can see the merge commit "Merge branch 'feature-style'" in the history.</p>
+      </div>
+
+      <div class="card-box">
+        <h2>E3 — Push to GitHub</h2>
+<pre class="terminal">$ git remote add origin https://github.com/zeozila/web-pro.git
+$ git remote -v
+origin  https://github.com/zeozila/web-pro.git (fetch)
+origin  https://github.com/zeozila/web-pro.git (push)
+$ git push -u origin main</pre>
+        <ul>
+          <li>Repository: <a href="https://github.com/zeozila/web-pro">github.com/zeozila/web-pro</a></li>
+          <li>GitHub Pages: <a href="https://zeozila.github.io/web-pro/">zeozila.github.io/web-pro</a></li>
+        </ul>
+      </div>
+
+      <div class="card-box">
+        <h2>Commands I use most</h2>
+        <table>
+          <tr><th>Command</th><th>What it does</th></tr>
+          <tr><td>git status</td><td>What changed, what is staged</td></tr>
+          <tr><td>git add .</td><td>Stage all changes</td></tr>
+          <tr><td>git commit -m "..."</td><td>Save a snapshot with a message</td></tr>
+          <tr><td>git log --oneline</td><td>Short history</td></tr>
+          <tr><td>git checkout -b name</td><td>New branch and switch to it</td></tr>
+          <tr><td>git merge name</td><td>Bring a branch into the current one</td></tr>
+          <tr><td>git push / git pull</td><td>Upload to / download from GitHub</td></tr>
+        </table>
+      </div>
+    </div>
+  </body>
+</html>
