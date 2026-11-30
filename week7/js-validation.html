@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Week 7: JS Form Validation</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+      .field-group input {
+        border: 2px solid #c8d4f0;
+        outline: none;
+      }
+
+      .field-group input.is-valid {
+        border-color: #16a34a;
+      }
+
+      .field-group input.is-invalid {
+        border-color: #dc2626;
+      }
+
+      .error {
+        display: block;
+        color: #dc2626;
+        font-size: 0.85rem;
+        min-height: 1.2em;
+        margin-top: 4px;
+      }
+
+      button:disabled {
+        background: #9ca3af;
+        cursor: not-allowed;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-content">
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="index.html">Week 7</a>
+      </nav>
+
+      <div class="card-box">
+        <h1>JS Form Validation — Friday challenges</h1>
+        <p>I wrote one helper, <code>showResult()</code>, and reuse it for every field. It sets the border color, the error text and <code>aria-invalid</code> for screen readers.</p>
+      </div>
+
+      <!-- C1 -->
+      <div class="card-box">
+        <h2>C1 — Username (real-time)</h2>
+        <div class="field-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="At least 3 letters or numbers"
+                 aria-describedby="username-err" aria-invalid="false" />
+          <span class="error" id="username-err" role="alert"></span>
+        </div>
+      </div>
+
+      <!-- C2 -->
+      <div class="card-box">
+        <h2>C2 — Password + confirm</h2>
+        <form novalidate onsubmit="event.preventDefault()">
+          <div class="field-group">
+            <label for="pw">Password</label>
+            <input type="password" id="pw" minlength="8" required
+                   aria-describedby="pw-err" aria-invalid="false" />
+            <span class="error" id="pw-err" role="alert"></span>
+          </div>
+          <div class="field-group">
+            <label for="confirm">Confirm Password</label>
+            <input type="password" id="confirm" required
+                   aria-describedby="confirm-err" aria-invalid="false" />
+            <span class="error" id="confirm-err" role="alert"></span>
+          </div>
+        </form>
+      </div>
+
+      <!-- C3 -->
+      <div class="card-box">
+        <h2>C3 — Full registration (button unlocks when all valid)</h2>
+        <form id="full-form" novalidate>
+          <div class="field-group">
+            <label for="sid">Student ID</label>
+            <input type="text" id="sid" placeholder="202537630" aria-describedby="sid-err" />
+            <span class="error" id="sid-err" role="alert"></span>
+          </div>
+          <div class="field-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" required placeholder="name@gachon.ac.kr" aria-describedby="email-err" />
+            <span class="error" id="email-err" role="alert"></span>
+          </div>
+          <div class="field-group">
+            <label for="pw2">Password</label>
+            <input type="password" id="pw2" required minlength="8" aria-describedby="pw2-err" />
+            <span class="error" id="pw2-err" role="alert"></span>
+          </div>
+          <div class="field-group">
+            <label for="phone">Phone</label>
+            <input type="text" id="phone" placeholder="010-1234-5678" aria-describedby="phone-err" />
+            <span class="error" id="phone-err" role="alert"></span>
+          </div>
+          <button type="submit" id="submit-btn" disabled>Register</button>
+        </form>
+        <p id="done-msg"></p>
+      </div>
+    </div>
+
+    <script>
+      // helper: paint the field green/red and show the message
+      function showResult(input, errorEl, message) {
+        const ok = message === "";
+        input.classList.toggle("is-valid", ok && input.value !== "");
+        input.classList.toggle("is-invalid", !ok);
+        input.setAttribute("aria-invalid", ok ? "false" : "true");
+        errorEl.textContent = message;
+        return ok;
+      }
+
+      // ---------- C1 ----------
+      const username = document.getElementById("username");
+      const usernamePattern = /^[a-zA-Z0-9]{3,}$/;
+
+      username.addEventListener("input", function () {
+        let msg = "";
+        if (!usernamePattern.test(username.value)) {
+          msg = "Use at least 3 characters, only letters and numbers.";
+        }
+        showResult(username, document.getElementById("username-err"), msg);
+      });
+
+      // ---------- C2 ----------
+      const pw = document.getElementById("pw");
+      const confirmPw = document.getElementById("confirm");
+
+      function checkPassword() {
+        const msg = pw.value.length < 8 ? "Password needs at least 8 characters." : "";
+        showResult(pw, document.getElementById("pw-err"), msg);
+      }
+
+      function checkConfirm() {
+        if (confirmPw.value !== pw.value) {
+          confirmPw.setCustomValidity("Passwords do not match");
+        } else {
+          confirmPw.setCustomValidity(""); // empty string = valid again
+        }
+        showResult(confirmPw, document.getElementById("confirm-err"), confirmPw.validationMessage);
+      }
+
+      pw.addEventListener("input", function () {
+        checkPassword();
+        if (confirmPw.value !== "") checkConfirm(); // re-check when the first password changes
+      });
+      confirmPw.addEventListener("input", checkConfirm);
+
+      // ---------- C3 ----------
+      const SID_PATTERN = /^\d{9}$/;
+      const PHONE_PATTERN = /^\d{3}-\d{4}-\d{4}$/;
+
+      const fields = {
+        sid: function (v) { return SID_PATTERN.test(v) ? "" : "Student ID must be exactly 9 digits."; },
+        email: function (v, input) {
+          if (v === "") return "Email is required.";
+          if (input.validity.typeMismatch) return "That doesn't look like an email.";
+          return "";
+        },
+        pw2: function (v) { return v.length >= 8 ? "" : "At least 8 characters."; },
+        phone: function (v) { return PHONE_PATTERN.test(v) ? "" : "Format: 010-XXXX-XXXX"; }
+      };
+
+      const submitBtn = document.getElementById("submit-btn");
+
+      function validateAll(showErrorsFor) {
+        let allOk = true;
+        for (const id in fields) {
+          const input = document.getElementById(id);
+          const msg = fields[id](input.value.trim(), input);
+          if (msg !== "") allOk = false;
+          // only show red for fields the user already touched
+          if (input.dataset.touched || id === showErrorsFor) {
+            input.dataset.touched = "yes";
+            showResult(input, document.getElementById(id + "-err"), msg);
+          }
+        }
+        submitBtn.disabled = !allOk;
+      }
+
+      for (const id in fields) {
+        document.getElementById(id).addEventListener("input", function () {
+          validateAll(id);
+        });
+      }
+
+      document.getElementById("full-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        document.getElementById("done-msg").textContent = "🎉 Registered! Everything is valid.";
+      });
+    </script>
+  </body>
+</html>
