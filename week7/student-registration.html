@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Week 7: Student Registration Form</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+      fieldset {
+        border: 1.5px solid #c8d4f0;
+        border-radius: 10px;
+        padding: 8px 18px 18px;
+        margin: 18px 0;
+      }
+
+      legend {
+        font-weight: bold;
+        color: #1a56db;
+        padding: 0 6px;
+      }
+
+      #reg-form input,
+      #reg-form select {
+        border: 2px solid #c8d4f0;
+        outline: none;
+      }
+
+      #reg-form input:focus,
+      #reg-form select:focus {
+        border-color: #1a56db;
+      }
+
+      #reg-form input:valid:not(:placeholder-shown) {
+        border-color: #16a34a;
+      }
+
+      #reg-form input:invalid:not(:placeholder-shown) {
+        border-color: #dc2626;
+      }
+
+      .terms {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .terms input {
+        width: auto;
+        margin: 0;
+      }
+
+      .terms label {
+        margin: 0;
+      }
+
+      #reg-form input[type="range"] {
+        border: none;
+        padding: 0;
+      }
+
+      #exp-value {
+        font-weight: bold;
+        color: #1a56db;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-content">
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="index.html">Week 7</a>
+      </nav>
+
+      <div class="card-box">
+        <h1>Homework — Student Registration Form</h1>
+        <p>Only HTML5 validation here (plus a small script for the slider). The JavaScript version is on the <a href="js-validation.html">JS Validation</a> page.</p>
+
+        <form id="reg-form" method="post" action="https://httpbin.org/post">
+          <fieldset>
+            <legend>Personal Info</legend>
+
+            <label for="fullname">Full Name</label>
+            <input type="text" id="fullname" name="fullname" placeholder="Munkhbold Bilguun" required />
+
+            <label for="sid">Student ID</label>
+            <input type="text" id="sid" name="student_id" placeholder="202537630"
+                   pattern="\d{9}" title="9 digits" required />
+
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" name="dob" />
+
+            <label for="major">Major</label>
+            <select id="major" name="major" required>
+              <option value="">-- choose your major --</option>
+              <option>Computer Engineering</option>
+              <option>Software</option>
+              <option>Artificial Intelligence</option>
+              <option>Fashion Design</option>
+              <option>Business Administration</option>
+            </select>
+
+            <label for="exp">Years of coding experience: <span id="exp-value">0</span></label>
+            <input type="range" id="exp" name="experience" min="0" max="10" value="0" />
+          </fieldset>
+
+          <fieldset>
+            <legend>Account Info</legend>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="name@gachon.ac.kr" required />
+
+            <label for="pw">Password</label>
+            <input type="password" id="pw" name="password" placeholder="At least 8 characters"
+                   minlength="8" required />
+
+            <label for="phone">Phone</label>
+            <input type="text" id="phone" name="phone" placeholder="010-1234-5678"
+                   pattern="\d{3}-\d{4}-\d{4}" title="Format: 010-1234-5678" />
+          </fieldset>
+
+          <div class="terms">
+            <input type="checkbox" id="agree" name="agree" required />
+            <label for="agree">I agree to the terms</label>
+          </div>
+
+          <button type="submit">Create account</button>
+        </form>
+        <p class="small">The form posts to httpbin.org so you can see the data the server receives.</p>
+      </div>
+    </div>
+
+    <script>
+      // Bonus: show the slider value while it moves
+      const exp = document.getElementById("exp");
+      const expValue = document.getElementById("exp-value");
+
+      exp.addEventListener("input", function () {
+        expValue.textContent = exp.value;
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Week 7: Validation Styles</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+      .styled-form input {
+        border: 2px solid #c8d4f0;
+        outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+      }
+
+      /* blue ring while typing */
+      .styled-form input:focus {
+        border-color: #1a56db;
+        box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.2);
+      }
+
+      /* :not(:placeholder-shown) = only after the user typed something */
+      .styled-form input:valid:not(:placeholder-shown) {
+        border-color: #16a34a;
+      }
+
+      .styled-form input:invalid:not(:placeholder-shown) {
+        border-color: #dc2626;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-content">
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="index.html">Week 7</a>
+      </nav>
+
+      <div class="card-box">
+        <h1>E3 — Colors that show if a field is OK</h1>
+        <p>Empty fields stay neutral. When you start typing the border turns red until the value is valid, then green.</p>
+
+        <form class="styled-form" onsubmit="event.preventDefault()">
+          <label for="v-email">Email (required)</label>
+          <input type="email" id="v-email" required placeholder="name@example.com" />
+
+          <label for="v-pw">Password (min 8 chars)</label>
+          <input type="password" id="v-pw" required minlength="8" placeholder="At least 8 characters" />
+
+          <label for="v-age">Age (18–65)</label>
+          <input type="number" id="v-age" required min="18" max="65" placeholder="Your age" />
+
+          <button type="submit">Check Validation</button>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

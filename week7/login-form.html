@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Week 7: Login Form</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+      .login-form {
+        max-width: 400px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .login-form input:focus {
+        border-color: #1a56db;
+        outline: none;
+      }
+
+      .checkbox-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .checkbox-row input {
+        width: auto;
+        margin: 0;
+      }
+
+      .checkbox-row label {
+        margin: 0;
+        font-weight: normal;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-content">
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="index.html">Week 7</a>
+      </nav>
+
+      <div class="card-box">
+        <h1>E1 — Sign in to my portfolio</h1>
+        <p>Every input has a label connected with <code>for</code> / <code>id</code>, so clicking the label text also focuses the field.</p>
+
+        <form class="login-form" method="post" action="#" id="login">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="bilguun@gachon.ac.kr" required />
+
+          <label for="pw">Password</label>
+          <input type="password" id="pw" name="password" required />
+
+          <div class="checkbox-row">
+            <input type="checkbox" id="remember" name="remember" />
+            <label for="remember">Remember me</label>
+          </div>
+
+          <button type="submit">Sign In</button>
+        </form>
+
+        <p class="small" id="login-msg"></p>
+      </div>
+    </div>
+
+    <script>
+      // There is no real server, so I stop the submit and just show a message.
+      document.getElementById("login").addEventListener("submit", function (e) {
+        e.preventDefault();
+        document.getElementById("login-msg").textContent =
+          "Form is valid! (The browser checked required + email format before this ran.)";
+      });
+    </script>
+  </body>
+</html>
