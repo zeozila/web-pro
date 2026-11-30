@@ -16,7 +16,7 @@ function BioField() {
         value={bio}
         onChange={(e) => setBio(e.target.value.slice(0, MAX))}
         disabled={remaining === 0}
-        placeholder="I'm a 2nd-year Computer Science student from Mongolia…"
+        placeholder="I'm a 2nd-year Computer Science student at Gachon…"
       />
       <p className={remaining < 20 ? 'error' : 'small'}>{bio.length} / {MAX}</p>
       {remaining === 0 && (
