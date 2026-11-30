@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E7 – Profile Card</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #f1f5f9;
+      padding: 24px;
+    }
+
+    .card {
+      background: white;
+      max-width: 320px;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      margin: 0 auto;
+    }
+
+    .avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: #16a34a;
+      color: white;
+      font-size: 2rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+    }
+
+    .name {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin: 0;
+    }
+
+    .role {
+      color: #64748b;
+      margin: 4px 0 0;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #e2e8f0;
+      margin: 16px 0;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .badge {
+      background: #16a34a;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <a href="index.html">← Week 3 Monday</a>
+
+  <div class="card">
+    <div class="avatar">B</div>
+    <p class="name">Munkhbold Bilguun</p>
+    <p class="role">Computer Science, Gachon University</p>
+    <hr>
+    <div class="skills">
+      <span class="badge">HTML</span>
+      <span class="badge">CSS</span>
+      <span class="badge">JavaScript</span>
+      <span class="badge">Git</span>
+    </div>
+  </div>
+</body>
+</html>

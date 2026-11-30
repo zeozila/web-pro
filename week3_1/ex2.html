@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E2 – Three Ways to Add CSS</title>
+
+  <!-- 1. External CSS -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- 2. Internal CSS -->
+  <style>
+    h2 { color: #0369a1; }
+    body { font-family: sans-serif; }
+  </style>
+</head>
+<body>
+  <a href="index.html">← Week 3 Monday</a>
+
+  <h2>Internal Style (now blue)</h2>
+
+  <!-- 3. Inline CSS -->
+  <p style="color: #7c3aed;">Inline styled paragraph (now purple)</p>
+
+  <p>Normal paragraph — it gets the sans-serif font from the body rule.</p>
+  <p class="external">This one is styled from the external styles.css file.</p>
+
+  <p><strong>What I noticed:</strong> inline style wins over internal, and internal is good for one page,
+  but external is best when many pages share the same look.</p>
+</body>
+</html>
