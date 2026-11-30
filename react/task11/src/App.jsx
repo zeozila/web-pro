@@ -18,8 +18,8 @@ function App() {
 
         {/* My classmates */}
         <StudentProfileCard
-          name="Temuulen"
-          studentId="—"
+          name="Mashbat Temuulen"
+          studentId="202537735"
           major="Computer Science"
           year={2}
           gpa="—"
