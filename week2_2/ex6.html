@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Fix 1: <h1> and the nav can't be inside <head> → moved into a <header> in the body -->
+  <title>My Blog</title>
+  <link rel="stylesheet" href="sem.css">
+</head>
+<body>
+  <p class="back"><a href="index.html">← Week 2 Friday</a></p>
+
+  <header>
+    <h1>My Blog</h1>
+    <!-- Fix 2: <navigation> doesn't exist → <nav> -->
+    <nav><a href="#">Home</a></nav>
+  </header>
+
+  <!-- Fix 3: content should be inside <main> -->
+  <main>
+    <article>
+      <h2>Semantic HTML</h2>
+      <figure>
+        <!-- Fix 4: img needs alt text -->
+        <img src="https://picsum.photos/id/0/400/200" width="400" height="200"
+             alt="Laptop on a wooden desk">
+        <!-- Fix 5: a figure should have a figcaption -->
+        <figcaption>Writing semantic HTML on my laptop</figcaption>
+      </figure>
+      <footer>
+        <p>Related: <a href="#">HTML Guide</a></p>
+      </footer>
+    </article>
+
+    <!-- Fix 6: <sidebar> doesn't exist → <aside> -->
+    <aside>
+      <h2>Topics</h2>
+    </aside>
+  </main>
+</body>
+</html>
