@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Step 1 — HTML structure — Book Search</title>
+  </head>
+  <body>
+    <p><a href="index.html">← Week 7 Friday: all steps</a></p>
+      <header>
+        <h1>📚 Book Search</h1>
+        <p>Find books with the Open Library API</p>
+      </header>
+      <form id="search-form">
+        <input id="query" placeholder="Title or author, e.g. harry potter" aria-label="Search books" required />
+        <button type="submit">Search</button>
+      </form>
+      <p class="status" id="status" aria-live="polite"></p>
+      <h2>Results</h2>
+      <div class="results" id="results"></div>
+    <p><em>Step 1: only the HTML skeleton (header, form, status line, results area). No CSS or JavaScript yet.</em></p>
+  </body>
+</html>

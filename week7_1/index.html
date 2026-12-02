@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Week 7 Monday — Fetch API &amp; Async/Await (Munkhbold Bilguun)</title>
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="../week10_1/style.css" />
+    <style>
+      .out {
+        background: #f7f9ff;
+        border: 1px solid #dfe7ff;
+        border-radius: 8px;
+        padding: 10px 14px;
+        min-height: 2.6em;
+        white-space: pre-wrap;
+        font-family: Consolas, monospace;
+        font-size: 0.9rem;
+      }
+
+      .err {
+        color: #dc2626;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-content">
+      <nav>
+        <a href="../index.html">🏠 Home</a>
+        <a href="../week6/index.html">Previous</a>
+        <a href="../week7_2/index.html">Next</a>
+      </nav>
+
+      <div class="card-box">
+        <h1>Week 7 Monday — Fetch API &amp; Async/Await</h1>
+        <p>Each box below is one idea from the study guide with a button to try it. The six small API apps I built with this are in <a href="../week6/index.html">Week 6</a>.</p>
+      </div>
+
+      <div class="card-box">
+        <h2>1. fetch() loads data without reloading the page</h2>
+        <button id="b1">Load a joke</button>
+        <div class="out" id="o1"></div>
+<pre class="terminal">const res = await fetch('https://official-joke-api.appspot.com/random_joke');
+const data = await res.json();</pre>
+      </div>
+
+      <div class="card-box">
+        <h2>2. The same request with .then() and with async/await</h2>
+        <p>A Promise is like a ticket for data that comes later. <code>.then()</code> and <code>await</code> both wait for it. <code>await</code> just reads top to bottom.</p>
+        <button id="b2a">Use .then()</button>
+        <button id="b2b">Use async/await</button>
+        <div class="out" id="o2"></div>
+      </div>
+
+      <div class="card-box">
+        <h2>3. fetch() does not throw on 404, so check res.ok</h2>
+        <button id="b3">Request a page that doesn't exist</button>
+        <div class="out" id="o3"></div>
+<pre class="terminal">if (!res.ok) throw new Error('HTTP ' + res.status);</pre>
+      </div>
+
+      <div class="card-box">
+        <h2>4. The page stays usable while waiting (asynchronous)</h2>
+        <p>Click Start, then click the counter while the request is still loading. The counter still works because fetch runs in the background.</p>
+        <button id="b4">Start slow request</button>
+        <button id="tick">Counter: <span id="n">0</span></button>
+        <div class="out" id="o4"></div>
+      </div>
+
+      <div class="card-box">
+        <h2>5. Two requests at once with Promise.all</h2>
+        <button id="b5">Load user 1 and their first post together</button>
+        <div class="out" id="o5"></div>
+      </div>
+    </div>
+
+    <script>
+      const show = (id, text, isError) => {
+        const el = document.getElementById(id);
+        el.textContent = text;
+        el.classList.toggle('err', Boolean(isError));
+      };
+
+      // 1
+      document.getElementById('b1').addEventListener('click', async () => {
+        show('o1', 'Loading…');
+        try {
+          const res = await fetch('https://official-joke-api.appspot.com/random_joke');
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const joke = await res.json();
+          show('o1', joke.setup + '\n→ ' + joke.punchline);
+        } catch (err) {
+          show('o1', 'Could not load a joke: ' + err.message, true);
+        }
+      });
+
+      // 2a: promise chain
+      document.getElementById('b2a').addEventListener('click', () => {
+        show('o2', '.then() loading…');
+        fetch('https://jsonplaceholder.typicode.com/users/1')
+          .then(res => res.json())
+          .then(user => show('o2', '.then() got: ' + user.name))
+          .catch(err => show('o2', err.message, true));
+      });
+
+      // 2b: async/await
+      document.getElementById('b2b').addEventListener('click', async () => {
+        show('o2', 'await loading…');
+        try {
+          const res = await fetch('https://jsonplaceholder.typicode.com/users/1');
+          const user = await res.json();
+          show('o2', 'async/await got: ' + user.name);
+        } catch (err) {
+          show('o2', err.message, true);
+        }
+      });
+
+      // 3: res.ok
+      document.getElementById('b3').addEventListener('click', async () => {
+        show('o3', 'Loading…');
+        try {
+          const res = await fetch('https://jsonplaceholder.typicode.com/posts/99999');
+          show('o3', 'fetch finished without throwing. res.status = ' + res.status + ', res.ok = ' + res.ok);
+          if (!res.ok) throw new Error('HTTP ' + res.status + ' (not found)');
+        } catch (err) {
+          document.getElementById('o3').textContent += '\nCaught my own error: ' + err.message;
+        }
+      });
+
+      // 4: async keeps the page responsive
+      let n = 0;
+      document.getElementById('tick').addEventListener('click', () => {
+        n++;
+        document.getElementById('n').textContent = n;
+      });
+      document.getElementById('b4').addEventListener('click', async () => {
+        show('o4', 'Waiting for the server (about 3 seconds)… keep clicking the counter!');
+        const start = performance.now();
+        try {
+          const res = await fetch('https://httpbin.org/delay/3');
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          show('o4', 'Done after ' + Math.round(performance.now() - start) + ' ms, and the counter kept working.');
+        } catch (err) {
+          show('o4', 'Request failed: ' + err.message, true);
+        }
+      });
+
+      // 5: Promise.all
+      document.getElementById('b5').addEventListener('click', async () => {
+        show('o5', 'Loading both…');
+        try {
+          const [user, posts] = await Promise.all([
+            fetch('https://jsonplaceholder.typicode.com/users/1').then(r => r.json()),
+            fetch('https://jsonplaceholder.typicode.com/posts?userId=1&_limit=1').then(r => r.json())
+          ]);
+          show('o5', user.name + ' wrote: "' + posts[0].title + '"');
+        } catch (err) {
+          show('o5', err.message, true);
+        }
+      });
+    </script>
+  </body>
+</html>
