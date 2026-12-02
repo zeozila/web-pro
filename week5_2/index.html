@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Week 5 Friday — Everything on One Page (Munkhbold Bilguun)</title>
+    <style>
+      /* CSS: variables, box model, flexbox, grid, hover */
+      :root {
+        --blue: #1a56db;
+        --purple: #7c3aed;
+        --bg: #f0f4ff;
+        --text: #1a1a2e;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+      }
+
+      header {
+        background: linear-gradient(135deg, var(--blue), var(--purple));
+        color: white;
+        padding: 40px 20px;
+        text-align: center;
+      }
+
+      header h1 {
+        margin: 0 0 6px;
+      }
+
+      nav {
+        display: flex;
+        justify-content: center;
+        gap: 18px;
+        background: #1a1a2e;
+        padding: 10px;
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+      }
+
+      nav a:hover {
+        color: #a5b4fc;
+      }
+
+      main {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      section {
+        background: white;
+        border-radius: 12px;
+        padding: 20px 24px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      }
+
+      h2 {
+        color: var(--blue);
+        margin-top: 0;
+      }
+
+      .skills {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 12px;
+      }
+
+      .skill {
+        background: var(--bg);
+        border-radius: 8px;
+        padding: 12px;
+        text-align: center;
+        transition: transform 0.2s;
+      }
+
+      .skill:hover {
+        transform: translateY(-4px);
+      }
+
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+
+      input,
+      select {
+        font: inherit;
+        padding: 8px 10px;
+        border: 2px solid #c8d4f0;
+        border-radius: 8px;
+      }
+
+      button {
+        font: inherit;
+        background: var(--blue);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 8px 16px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: var(--purple);
+      }
+
+      #todo-list li {
+        margin: 6px 0;
+      }
+
+      .done {
+        text-decoration: line-through;
+        color: #888;
+      }
+
+      footer {
+        text-align: center;
+        padding: 20px;
+        color: #666;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HTML: semantic structure -->
+    <header>
+      <h1 id="title">Munkhbold Bilguun</h1>
+      <p>Week 5: everything I learned in weeks 1–4, on one live page</p>
+    </header>
+
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#tools">Mini tools</a>
+      <a href="#todo">To-do</a>
+    </nav>
+
+    <main>
+      <section id="about">
+        <h2>About</h2>
+        <p>I'm a 2nd-year Computer Science student at Gachon University. This page uses <strong>HTML</strong> for the structure, <strong>CSS</strong> for the look (variables, flexbox, grid, hover) and <strong>JavaScript</strong> for everything you can click.</p>
+        <div class="row">
+          <input id="name-input" placeholder="Type a new page title" aria-label="New page title" />
+          <button id="title-btn">Change title</button>
+        </div>
+      </section>
+
+      <section id="skills">
+        <h2>Skills</h2>
+        <!-- JS fills this grid with a loop -->
+        <div class="skills" id="skills-grid"></div>
+      </section>
+
+      <section id="tools">
+        <h2>Mini tools</h2>
+        <h3>Grade checker (if / else)</h3>
+        <div class="row">
+          <input type="number" id="score" min="0" max="100" value="88" aria-label="Score" />
+          <button id="grade-btn">Check</button>
+          <strong id="grade-out"></strong>
+        </div>
+
+        <h3>Counter</h3>
+        <div class="row">
+          <button data-step="-1">−</button>
+          <strong id="count">0</strong>
+          <button data-step="1">+</button>
+        </div>
+
+        <h3>Dark / light</h3>
+        <button id="theme-btn">Switch to dark</button>
+      </section>
+
+      <section id="todo">
+        <h2>To-do list (DOM + events)</h2>
+        <form class="row" id="todo-form">
+          <input id="todo-input" placeholder="New task" required aria-label="New task" />
+          <button type="submit">Add</button>
+        </form>
+        <ul id="todo-list"></ul>
+        <p id="todo-count">0 tasks</p>
+      </section>
+    </main>
+
+    <footer>&copy; 2026 Munkhbold Bilguun · Web Programming K0126_002</footer>
+
+    <script>
+      // read input → write text
+      document.getElementById('title-btn').addEventListener('click', function () {
+        const value = document.getElementById('name-input').value.trim();
+        if (value) document.getElementById('title').textContent = value;
+      });
+
+      // loop over an array to build the skills grid
+      const skills = ['HTML', 'CSS', 'Flexbox', 'Grid', 'JavaScript', 'DOM'];
+      const grid = document.getElementById('skills-grid');
+      for (const skill of skills) {
+        const div = document.createElement('div');
+        div.className = 'skill';
+        div.textContent = skill;
+        grid.appendChild(div);
+      }
+
+      // conditions
+      document.getElementById('grade-btn').addEventListener('click', function () {
+        const s = Number(document.getElementById('score').value);
+        let g = 'F';
+        if (s > 100 || s < 0) g = 'not a valid score';
+        else if (s >= 90) g = 'A';
+        else if (s >= 80) g = 'B';
+        else if (s >= 70) g = 'C';
+        else if (s >= 60) g = 'D';
+        document.getElementById('grade-out').textContent = g;
+      });
+
+      // counter: one listener for both buttons, using data-step
+      let count = 0;
+      document.querySelectorAll('[data-step]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          count += Number(btn.dataset.step);
+          document.getElementById('count').textContent = count;
+        });
+      });
+
+      // dark mode by changing the CSS variables
+      let dark = false;
+      document.getElementById('theme-btn').addEventListener('click', function () {
+        dark = !dark;
+        const root = document.documentElement.style;
+        root.setProperty('--bg', dark ? '#1e1e2e' : '#f0f4ff');
+        root.setProperty('--text', dark ? '#e5e7eb' : '#1a1a2e');
+        document.querySelectorAll('section').forEach(function (s) {
+          s.style.background = dark ? '#2a2a3d' : 'white';
+        });
+        this.textContent = dark ? 'Switch to light' : 'Switch to dark';
+      });
+
+      // to-do list: add, toggle done, delete
+      const list = document.getElementById('todo-list');
+
+      function updateCount() {
+        const n = list.children.length;
+        document.getElementById('todo-count').textContent = n + (n === 1 ? ' task' : ' tasks');
+      }
+
+      document.getElementById('todo-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const input = document.getElementById('todo-input');
+        const li = document.createElement('li');
+        const span = document.createElement('span');
+        span.textContent = input.value.trim();
+        span.addEventListener('click', function () { span.classList.toggle('done'); });
+        const del = document.createElement('button');
+        del.textContent = '✕';
+        del.setAttribute('aria-label', 'Delete ' + span.textContent);
+        del.style.marginLeft = '10px';
+        del.addEventListener('click', function () { li.remove(); updateCount(); });
+        li.append(span, del);
+        list.appendChild(li);
+        input.value = '';
+        updateCount();
+      });
+    </script>
+  </body>
+</html>

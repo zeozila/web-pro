@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Week 5 Monday — JavaScript Basics Practice (Munkhbold Bilguun)</title>
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+      .demo-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .demo-row input {
+        max-width: 220px;
+        margin: 0;
+      }
+
+      .demo-row button {
+        margin: 0;
+      }
+
+      #grade {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #1a56db;
+      }
+
+      #output li {
+        margin: 4px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-content">
+      <nav>
+        <a href="../index.html">🏠 Home</a>
+        <a href="../week4/index.html">Previous</a>
+        <a href="../week5_2/index.html">Next</a>
+      </nav>
+
+      <div class="card-box">
+        <h1>Week 5 Monday — JavaScript Basics, typed again</h1>
+        <p>This week we repeated what we learned before instead of starting a new topic. I typed each example again from the class notes and changed it to use my own data.</p>
+      </div>
+
+      <!-- 1. Reading and writing text -->
+      <div class="card-box">
+        <h2>1. Read input, write text</h2>
+        <h3 id="msg">Hello, I'm Bilguun</h3>
+        <div class="demo-row">
+          <input id="inp" type="text" placeholder="Type new text..." aria-label="New heading text" />
+          <button onclick="changeText()">Change Text</button>
+        </div>
+      </div>
+
+      <!-- 2. Conditions -->
+      <div class="card-box">
+        <h2>2. Conditions: grade checker</h2>
+        <p class="small">Uses the course letter-grade table (A+ ≥ 95, A ≥ 90, B+ ≥ 85 …).</p>
+        <div class="demo-row">
+          <label for="score">Score (0–100)</label>
+          <input type="number" id="score" value="75" min="0" max="100" />
+          <button onclick="checkGrade()">Check Grade</button>
+        </div>
+        <p>Grade: <span id="grade">-</span></p>
+      </div>
+
+      <!-- 3. Loops -->
+      <div class="card-box">
+        <h2>3. Loops</h2>
+        <div class="demo-row">
+          <button onclick="repeatFive()">Repeat 5 times</button>
+          <button onclick="loopWeeks()">Loop through my weeks</button>
+          <button onclick="clearOutput()">Clear</button>
+        </div>
+        <ul id="output"></ul>
+      </div>
+
+      <!-- 4. Counter -->
+      <div class="card-box">
+        <h2>4. Mini-app: counter</h2>
+        <p class="counter-box">Counter: <span id="count">0</span></p>
+        <div class="demo-row">
+          <button onclick="change(1)">+ Add</button>
+          <button onclick="change(-1)">− Subtract</button>
+          <button onclick="resetCount()">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // 1. read the input value and write it into the heading
+      function changeText() {
+        const text = document.getElementById('inp').value.trim();
+        if (text === '') return;               // don't write an empty heading
+        document.getElementById('msg').textContent = text;
+      }
+
+      // 2. if / else if / else, checked from the highest grade down
+      function checkGrade() {
+        const score = Number(document.getElementById('score').value);
+        let grade;
+
+        if (score < 0 || score > 100 || Number.isNaN(score)) {
+          grade = '?';                          // out of range
+        } else if (score >= 95) {
+          grade = 'A+';
+        } else if (score >= 90) {
+          grade = 'A';
+        } else if (score >= 85) {
+          grade = 'B+';
+        } else if (score >= 80) {
+          grade = 'B';
+        } else if (score >= 75) {
+          grade = 'C+';
+        } else if (score >= 70) {
+          grade = 'C';
+        } else if (score >= 65) {
+          grade = 'D+';
+        } else if (score >= 60) {
+          grade = 'D';
+        } else {
+          grade = 'F';
+        }
+        console.log(score, '->', grade);
+        document.getElementById('grade').textContent = grade;
+      }
+
+      // 3. for loop and for...of loop
+      function addLine(text) {
+        const li = document.createElement('li');
+        li.textContent = text;
+        document.getElementById('output').appendChild(li);
+      }
+
+      function repeatFive() {
+        for (let i = 1; i <= 5; i++) {
+          addLine('Step ' + i);
+        }
+      }
+
+      function loopWeeks() {
+        const weeks = ['HTML', 'CSS', 'JavaScript', 'DOM', 'Fetch', 'Forms', 'React'];
+        for (const topic of weeks) {
+          addLine(topic);
+        }
+      }
+
+      function clearOutput() {
+        document.getElementById('output').innerHTML = '';
+      }
+
+      // 4. one variable, three buttons
+      let count = 0;
+
+      function change(amount) {
+        count = count + amount;
+        document.getElementById('count').textContent = count;
+      }
+
+      function resetCount() {
+        count = 0;
+        document.getElementById('count').textContent = count;
+      }
+    </script>
+  </body>
+</html>
