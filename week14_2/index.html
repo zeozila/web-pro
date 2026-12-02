@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Week 14 Friday — Introduction to Node.js (Munkhbold Bilguun)</title>
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="../week10_1/style.css" />
+  </head>
+  <body>
+    <div class="page-content">
+      <nav>
+        <a href="../index.html">🏠 Home</a>
+        <a href="../week14_1/index.html">Previous</a>
+      </nav>
+
+      <div class="card-box">
+        <h1>Week 14 Friday — Introduction to Node.js</h1>
+        <p>Node.js runs JavaScript outside the browser, so GitHub Pages can't run these files. The code is in this folder and the output below is from running it on my computer.</p>
+        <p><a class="link-button" href="https://github.com/zeozila/web-pro/tree/main/week14_2">See the code on GitHub</a></p>
+      </div>
+
+      <div class="card-box">
+        <h2>Exercise 1 — readFileSync vs readFile</h2>
+        <p><code>readFileSync</code> blocks: nothing else runs until the file is read. <code>readFile</code> (or <code>await fs.promises.readFile</code>) starts the read and gives control back to the event loop, so a server can keep answering other requests. In a server I use the async version.</p>
+        <p>Code: <a href="https://github.com/zeozila/web-pro/blob/main/week14_2/exercises/read-sync-vs-async.js">exercises/read-sync-vs-async.js</a>. Line 3 prints before line 4, which shows the async read didn't block.</p>
+      </div>
+
+      <div class="card-box">
+        <h2>Exercise 2 — module.exports vs exports</h2>
+        <p><code>exports</code> is only a shortcut that points to <code>module.exports</code>. Adding properties like <code>exports.add = ...</code> works, but <code>exports = something</code> breaks the link and nothing is exported. To export one single value, write <code>module.exports = ...</code>.</p>
+        <p>Code: <a href="https://github.com/zeozila/web-pro/blob/main/week14_2/exercises/math.js">exercises/math.js</a> and <a href="https://github.com/zeozila/web-pro/blob/main/week14_2/exercises/use-math.js">use-math.js</a></p>
+      </div>
+
+      <div class="card-box">
+        <h2>Exercise 3 — List files with their sizes</h2>
+        <p>Uses <code>fs/promises</code> (<code>readdir</code> + <code>stat</code>) and <code>path.join</code>, and only prints real files, not folders.</p>
+        <p>Code: <a href="https://github.com/zeozila/web-pro/blob/main/week14_2/exercises/list-files.js">exercises/list-files.js</a></p>
+<pre class="terminal">$ node read-sync-vs-async.js
+1. before reading
+2. sync read finished: 515 characters
+3. this prints BEFORE the async read finishes
+4. async read finished: 515 characters
+
+$ node use-math.js
+add(2, 3) = 5
+multiply(4, 5) = 20
+
+$ node list-files.js
+list-files.js: 464 bytes
+math.js: 252 bytes
+read-sync-vs-async.js: 515 bytes
+use-math.js: 133 bytes</pre>
+      </div>
+
+      <div class="card-box">
+        <h2>Exercise 4 — Why node_modules goes in .gitignore</h2>
+        <p><code>node_modules</code> can have thousands of files, and anyone can rebuild it with <code>npm install</code> from <code>package.json</code>. Committing it makes the repo huge and slow to clone, and some packages contain files that only work on one operating system. I also ignore <code>.env</code>, because it can hold secrets. See <a href="https://github.com/zeozila/web-pro/blob/main/week14_2/node-lab/.gitignore">node-lab/.gitignore</a>.</p>
+      </div>
+
+      <div class="card-box">
+        <h2>Lab — A simple Node.js server</h2>
+        <p>Built with only the <code>http</code>, <code>fs/promises</code> and <code>path</code> modules, plus <code>dotenv</code> for the port:</p>
+        <ul>
+          <li><code>/</code> → welcome text</li>
+          <li><code>/time</code> → the current time as JSON</li>
+          <li><code>/data</code> → reads <code>data/projects.json</code> with fs (with try/catch, so a missing file returns 500 instead of crashing the server)</li>
+          <li>anything else → 404 JSON</li>
+        </ul>
+        <p>Code: <a href="https://github.com/zeozila/web-pro/blob/main/week14_2/node-lab/server.js">node-lab/server.js</a></p>
+<pre class="terminal">$ cd node-lab
+$ npm install
+$ cp .env.example .env      # PORT=3000
+$ npm start
+Server running at http://localhost:3000
+GET /
+GET /time
+GET /data
+GET /nope
+</pre>
+        <p>Requests from a second terminal:</p>
+<pre class="terminal">$ curl -i localhost:3000/
+HTTP/1.1 200 OK
+
+Welcome to Bilguun&#x27;s Node.js server! Try /time or /data
+$ curl -i localhost:3000/time
+HTTP/1.1 200 OK
+
+{
+  &quot;now&quot;: &quot;2026-12-02T04:58:21.939Z&quot;
+}
+$ curl -i localhost:3000/data
+HTTP/1.1 200 OK
+
+[
+  {
+    &quot;name&quot;: &quot;SeoulBaatar&quot;,
+    &quot;type&quot;: &quot;team project&quot;,
+    &quot;url&quot;: &quot;https://zeozila.github.io/web-programming-team-project/&quot;
+  },
+  {
+    &quot;name&quot;: &quot;Book Search&quot;,
+    &quot;type&quot;: &quot;API app&quot;,
+    &quot;url&quot;: &quot;https://zeozila.github.io/web-pro/week10_2/book-search/&quot;
+  },
+  {
+    &quot;name&quot;: &quot;Personal site&quot;,
+    &quot;type&quot;: &quot;portfolio&quot;,
+    &quot;url&quot;: &quot;https://zeozila.github.io/&quot;
+  }
+]
+$ curl -i localhost:3000/nope
+HTTP/1.1 404 Not Found
+
+{
+  &quot;error&quot;: &quot;No route for /nope&quot;
+}</pre>
+      </div>
+    </div>
+  </body>
+</html>

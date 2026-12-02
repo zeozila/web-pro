@@ -1,0 +1,12 @@
+{
+  "name": "week14-node-lab",
+  "version": "1.0.0",
+  "description": "Week 14 Friday lab: simple Node.js server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5"
+  }
+}
