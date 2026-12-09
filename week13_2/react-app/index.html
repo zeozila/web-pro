@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Week 13 Friday — React Router — Munkhbold Bilguun</title>
+  </head>
+  <body>
+    <div class="page-content">
+      <nav>
+        <a href="../index.html">🏠 Home</a>
+        <a href="../week13_1/index.html">Previous</a>
+        <a href="../week14_1/index.html">Next</a>
+      </nav>
+
+      <div class="card-box">
+        <h1>Week 13 Friday — React Router</h1>
+        <p>Code challenge: a 4-page portfolio (Home, About, Projects, Project detail) with a shared layout, NavLink, useParams, useNavigate(-1), a technology filter and a 404 page.</p>
+        <p class="small">Vite + React project. Source code: <a href="https://github.com/zeozila/web-pro/tree/main/week13_2/react-app/src">week13_2/react-app/src</a></p>
+      </div>
+
+      <div class="card-box">
+        <h2>Study guide exercises (in my words)</h2>
+        <ol>
+          <li><code>&lt;Link to="/profile"&gt;</code> updates the URL with React Router's history API and re-renders only the matched component: no page reload, no new request, and React state is kept. <code>&lt;a href&gt;</code> makes the browser load the whole page again, so all state is lost.</li>
+          <li><code>const { productId, reviewId } = useParams();</code> For <code>/products/42/reviews/7</code> it gives <code>"42"</code> and <code>"7"</code> as strings. Try it: <a href="#/products/42/reviews/7">/products/42/reviews/7</a></li>
+          <li><code>navigate('/success', { replace: true });</code> <code>replace</code> swaps the current history entry, so Back skips the form. Try the form on the <a href="#/contact">Contact page</a>.</li>
+          <li><code>&lt;Outlet /&gt;</code> is the placeholder inside the layout component where the matched child route renders. In my app it sits between the navbar and the footer in <code>Layout.jsx</code>.</li>
+        </ol>
+      </div>
+
+      <div id="root"></div>
+    </div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

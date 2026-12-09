@@ -4,146 +4,34 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Week 13 Friday — React Router — Munkhbold Bilguun</title>
-    <link rel="stylesheet" href="../style.css" />
-    <link rel="stylesheet" href="../react-week.css" />
-    <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin></script>
-    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin></script>
-    <script src="https://unpkg.com/@remix-run/router@1.21.0/dist/router.umd.min.js" crossorigin></script>
-    <script src="https://unpkg.com/react-router@6.28.0/dist/umd/react-router.production.min.js" crossorigin></script>
-    <script src="https://unpkg.com/react-router-dom@6.28.0/dist/umd/react-router-dom.production.min.js" crossorigin></script>
-    <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js" crossorigin></script>
+    <script type="module" crossorigin src="./assets/index-Bh3Bl0xX.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BJpc7bRH.css">
   </head>
   <body>
     <div class="page-content">
       <nav>
         <a href="../index.html">🏠 Home</a>
         <a href="../week13_1/index.html">Previous</a>
+        <a href="../week14_1/index.html">Next</a>
       </nav>
 
       <div class="card-box">
         <h1>Week 13 Friday — React Router</h1>
-        <p>The code challenge: a 4-page portfolio with a shared layout, NavLink, useParams, useNavigate(-1), a filter and a 404 page. It uses HashRouter so it works on GitHub Pages.</p>
-        <p class="small">React 18 is loaded from a CDN and the JSX is compiled in the browser by Babel, so all the code is in this one file (View Source).</p>
+        <p>Code challenge: a 4-page portfolio (Home, About, Projects, Project detail) with a shared layout, NavLink, useParams, useNavigate(-1), a technology filter and a 404 page.</p>
+        <p class="small">Vite + React project. Source code: <a href="https://github.com/zeozila/web-pro/tree/main/week13_2/react-app/src">week13_2/react-app/src</a></p>
+      </div>
+
+      <div class="card-box">
+        <h2>Study guide exercises (in my words)</h2>
+        <ol>
+          <li><code>&lt;Link to="/profile"&gt;</code> updates the URL with React Router's history API and re-renders only the matched component: no page reload, no new request, and React state is kept. <code>&lt;a href&gt;</code> makes the browser load the whole page again, so all state is lost.</li>
+          <li><code>const { productId, reviewId } = useParams();</code> For <code>/products/42/reviews/7</code> it gives <code>"42"</code> and <code>"7"</code> as strings. Try it: <a href="#/products/42/reviews/7">/products/42/reviews/7</a></li>
+          <li><code>navigate('/success', { replace: true });</code> <code>replace</code> swaps the current history entry, so Back skips the form. Try the form on the <a href="#/contact">Contact page</a>.</li>
+          <li><code>&lt;Outlet /&gt;</code> is the placeholder inside the layout component where the matched child route renders. In my app it sits between the navbar and the footer in <code>Layout.jsx</code>.</li>
+        </ol>
       </div>
 
       <div id="root"></div>
-
-      <div class="card-box">
-        <h2>Study guide answers (in my words)</h2>
-        <ol>
-          <li><code>&lt;Link to="/profile"&gt;</code> changes the URL without reloading the page, so React state stays. <code>&lt;a href&gt;</code> asks the server for the whole page again.</li>
-          <li>For <code>/products/:productId/reviews/:reviewId</code>, <code>useParams()</code> returns both values as strings, e.g. <code>{ productId: "7", reviewId: "2" }</code>.</li>
-          <li>After a form succeeds: <code>const navigate = useNavigate(); navigate('/success', { replace: true });</code> — <code>replace</code> means Back skips the form.</li>
-          <li><code>&lt;Outlet /&gt;</code> goes inside the layout component. The matched child page renders there, between the navbar and the footer, like in my portfolio above.</li>
-        </ol>
-        <p class="small">I used HashRouter instead of BrowserRouter because GitHub Pages can't send every URL to index.html, so /projects/1 would be a 404 after a refresh.</p>
-      </div>
     </div>
-
-    <script type="text/babel" data-presets="react">
-const { useState } = React;
-const { HashRouter, Routes, Route, NavLink, Link, Outlet, useParams, useNavigate } = ReactRouterDOM;
-
-// my real projects from this semester
-const projects = [
-  { id: '1', title: 'SeoulBaatar', tech: 'JavaScript', desc: 'Team 6 travel guide for Korea and Mongolia with a Leaflet map and live APIs.', url: 'https://zeozila.github.io/web-programming-team-project/' },
-  { id: '2', title: 'Book Search', tech: 'API', desc: 'Searches the Open Library API and shows covers.', url: '../week10_2/book-search/' },
-  { id: '3', title: 'Weather Now', tech: 'API', desc: 'Current weather for Seongnam, Seoul and Ulaanbaatar from Open-Meteo.', url: '../week6/weather.html' },
-  { id: '4', title: 'Student Directory', tech: 'React', desc: 'Task 11-A: StudentProfileCard with props.', url: '../week11/task11/' },
-  { id: '5', title: 'Profile Editor', tech: 'React', desc: 'Controlled form with validation, photo preview and skill tags.', url: '../week13_1/' },
-];
-
-function Layout() {
-  const style = ({ isActive }) => ({ fontWeight: isActive ? 'bold' : 'normal', marginRight: 14 });
-  return (
-    <div className="box">
-      <nav>
-        <NavLink to="/" end style={style}>Home</NavLink>
-        <NavLink to="/about" style={style}>About</NavLink>
-        <NavLink to="/projects" style={style}>Projects</NavLink>
-      </nav>
-      <hr />
-      <main><Outlet /></main>
-      <hr />
-      <small>© Munkhbold Bilguun, Web Programming K0126_002</small>
-    </div>
-  );
-}
-
-function Home() {
-  return (
-    <div>
-      <h2>Hi, I'm Bilguun</h2>
-      <div className="row" style={{ gap: 24 }}>
-        <div><b className="big">{projects.length}</b><br />projects</div>
-        <div><b className="big">4</b><br />technologies</div>
-        <div><b className="big">2</b><br />year at Gachon</div>
-      </div>
-    </div>
-  );
-}
-
-const About = () => (
-  <div>
-    <h2>About</h2>
-    <p>2nd-year Computer Science student at Gachon University. Skills: HTML, CSS, JavaScript, React, Git.</p>
-  </div>
-);
-
-function Projects() {
-  const [tech, setTech] = useState('All');
-  const techs = ['All', ...new Set(projects.map(p => p.tech))];
-  const shown = projects.filter(p => tech === 'All' || p.tech === tech);
-  return (
-    <div>
-      <h2>Projects</h2>
-      <div className="row">
-        {techs.map(t => (
-          <button key={t} onClick={() => setTech(t)} disabled={t === tech}>{t}</button>
-        ))}
-      </div>
-      <ul>
-        {shown.map(p => <li key={p.id}><Link to={'/projects/' + p.id}>{p.title}</Link> <small>({p.tech})</small></li>)}
-      </ul>
-    </div>
-  );
-}
-
-function ProjectDetail() {
-  const { id } = useParams();           // from /projects/:id
-  const navigate = useNavigate();
-  const project = projects.find(p => p.id === id);
-  if (!project) return <p>Project not found. <Link to="/projects">All projects</Link></p>;
-  return (
-    <article>
-      <h2>{project.title}</h2>
-      <p><small>{project.tech}</small></p>
-      <p>{project.desc}</p>
-      <p><a href={project.url}>Open it</a></p>
-      <button onClick={() => navigate(-1)}>← Back</button>
-    </article>
-  );
-}
-
-const NotFound = () => (<div><h2>404</h2><p>This page doesn't exist. <Link to="/">Go home</Link></p></div>);
-
-function App() {
-  return (
-    <HashRouter>
-      <Routes>
-        <Route path="/" element={<Layout />}>
-          <Route index element={<Home />} />
-          <Route path="about" element={<About />} />
-          <Route path="projects" element={<Projects />} />
-          <Route path="projects/:id" element={<ProjectDetail />} />
-          <Route path="*" element={<NotFound />} />
-        </Route>
-      </Routes>
-    </HashRouter>
-  );
-}
-
-ReactDOM.createRoot(document.getElementById('root')).render(<App />);
-    </script>
   </body>
 </html>
