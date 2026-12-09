@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Week 14 Monday — API Integration with React — Munkhbold Bilguun</title>
+  </head>
+  <body>
+    <div class="page-content">
+      <nav>
+        <a href="../index.html">🏠 Home</a>
+        <a href="../week13_2/index.html">Previous</a>
+        <a href="../week14_2/index.html">Next</a>
+      </nav>
+
+      <div class="card-box">
+        <h1>Week 14 Monday — API Integration with React</h1>
+        <p>Fetching real data in React: the three-state pattern (loading, error, data), AbortController cleanup, and a custom useFetch hook. The homework is a portfolio that loads my real GitHub account.</p>
+        <p class="small">Vite + React project. Source code: <a href="https://github.com/zeozila/web-pro/tree/main/week14_1/react-app/src">week14_1/react-app/src</a></p>
+      </div>
+
+      <div class="card-box">
+        <h2>Study guide exercises 1, 3 and 4 (in my words)</h2>
+        <ol>
+          <li><strong>Why can't the useEffect callback itself be async?</strong> An async function always returns a Promise, but React expects the effect to return nothing or a cleanup function. React ignores the Promise, so the cleanup never runs. The fix is an inner async function that the effect calls (see <code>PostDetail.jsx</code> and <code>hooks/useFetch.js</code>).</li>
+          <li value="3"><strong>JSON.parse(text) vs response.json():</strong> <code>res.json()</code> reads the response body stream and parses it, and it returns a Promise. <code>JSON.parse</code> is synchronous and parses a string I already have. With fetch I use <code>await res.json()</code>.</li>
+          <li><strong>Checking status and content-type:</strong> <code>res.status</code> gives the code (200, 404, 500), <code>res.headers.get('content-type')</code> gives the type, and <code>res.ok</code> is true only for 200–299, so I check it before parsing: <code>if (!res.ok) throw new Error(`HTTP ${res.status}`)</code>.</li>
+        </ol>
+      </div>
+
+      <div id="root"></div>
+    </div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
